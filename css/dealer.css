@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Shaks Specialist Cars — dealer skin
+   Loaded after css/theme-prestige.css so these win.
+
+   The Prestige theme's accent is brass (#b08d3f). SSC's is red #D70910, taken
+   from their own logo, against ink #111114. Nothing else about the theme is
+   changed: the ink/paper base, type and layout are the template's, so this
+   file is the whole reskin and can be reverted by removing one <link>.
+   ========================================================================== */
+
+:root,
+[data-bs-theme=light],
+[data-bs-theme=dark] {
+    --ph-brass: #d70910;
+    --ph-brass-lt: #e63339;
+    --bs-secondary: #d70910;
+    --bs-secondary-rgb: 215, 9, 16;
+    --bs-link-hover-color: #d70910;
+}
+
+/* Hero eyebrow sits on photography, so it needs the lighter tint. */
+.ph-hero .ph-eyebrow { color: #f3c3c5; }
+
+/* Gold stays gold: review stars are not brand colour. */
+.text-gold { color: #d9a520 !important; }

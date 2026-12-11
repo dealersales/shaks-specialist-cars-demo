@@ -1,0 +1,38 @@
+# Shaks Specialist Cars
+
+> Shaks Specialist Cars is an independent used car dealer in Huddersfield, West Yorkshire. We can arrange finance through a panel of lenders, subject to status, and welcome part exchange.
+
+Based at Eehad House, Northgate, Huddersfield, HD1 6AP, we also buy cars outright and part-exchange. Finance is arranged through a panel of lenders, and we are a credit broker, not a lender.
+
+## Key pages
+
+- [Home](https://dealersales.github.io/shaks-specialist-cars-demo/): current stock overview, latest arrivals and highlights
+- [Stock](https://dealersales.github.io/shaks-specialist-cars-demo/stock.php): filter used cars by make, model, body type, fuel, price and mileage
+- [Vehicle finance](https://dealersales.github.io/shaks-specialist-cars-demo/finance.php): HP and PCP finance from 10.9% APR, representative 10.9% APR, subject to status
+- [Sell your car](https://dealersales.github.io/shaks-specialist-cars-demo/sell-your-car.php): sell or part-exchange your car
+- [Warranty](https://dealersales.github.io/shaks-specialist-cars-demo/warranty.php): what cover comes with the car, confirmed before you buy
+- [Reviews](https://dealersales.github.io/shaks-specialist-cars-demo/reviews.php): verified customer reviews
+- [About us](https://dealersales.github.io/shaks-specialist-cars-demo/about-us.php): independent dealer serving Huddersfield, West Yorkshire
+- [Contact](https://dealersales.github.io/shaks-specialist-cars-demo/contact.php): call 01484 480777 or visit our Huddersfield showroom
+- [FAQ](https://dealersales.github.io/shaks-specialist-cars-demo/faq.php): buying, finance, warranty and part exchange questions
+- [Buyers guide](https://dealersales.github.io/shaks-specialist-cars-demo/buyers-guide.php): step-by-step used car buying advice
+- [Privacy policy](https://dealersales.github.io/shaks-specialist-cars-demo/privacy.php)
+- [Complaints policy](https://dealersales.github.io/shaks-specialist-cars-demo/complaints-policy.php)
+
+## Company details
+
+- Name: Shaks Specialist Cars Ltd
+- Company number: 05268653
+- FCA number: 653511
+- Address: Eehad House, Northgate, Huddersfield, HD1 6AP
+- Phone: 01484 480777
+- Email: sales@s-s-c.co.uk
+- Opening hours:
+  - Monday: 09:00 - 18:00
+  - Tuesday: 09:00 - 18:00
+  - Wednesday: 09:00 - 18:00
+  - Thursday: 09:00 - 18:00
+  - Friday: 09:00 - 18:00
+  - Saturday: 10:00 - 17:00
+  - Sunday: Closed
+- Viewing: by appointment only
