@@ -23,3 +23,12 @@
 
 /* Gold stays gold: review stars are not brand colour. */
 .text-gold { color: #d9a520 !important; }
+
+/* Eight nav items plus the logo do not fit the theme's 2rem gap below 1400px,
+   where they wrap and push the bar onto two lines. */
+@media (min-width: 992px) and (max-width: 1439px) {
+    .ph-nav { gap: 1.05rem; }
+    .ph-nav a { font-size: .74rem; }
+    .ph-bar .logo img { height: 40px; }
+}
+
