@@ -66,3 +66,17 @@
     color: var(--ph-ink);
     border-color: rgba(17, 17, 20, .35);
 }
+/* A button sitting on a dark panel. Explicit class rather than btn-outline-secondary,
+   because Bootstrap's outline colours and the theme's .btn rules fight over the same
+   property and the loser is invisible. */
+.btn-ph-onDark {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .55);
+    color: #fff !important;
+}
+.btn-ph-onDark:hover,
+.btn-ph-onDark:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114 !important;
+}
