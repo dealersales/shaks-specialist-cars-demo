@@ -522,7 +522,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 }
 .vehicle .spec-box .value { font-size: .7rem; letter-spacing: .04em; color: var(--ph-text); }
 .vehicle .spec-box small, .vehicle .spec-box .label { color: var(--ph-muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
-.vehicle .sl-btns .btn { font-size: .68rem; letter-spacing: .1em; padding: .7rem .5rem; }
+.vehicle .sl-btns .btn { font-size: .76rem; letter-spacing: .08em; padding: .85rem .5rem; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
 .vehicle .sl-btns .btn-whatsapp {
     background: var(--ph-ink);
     border: 1px solid var(--ph-ink);
