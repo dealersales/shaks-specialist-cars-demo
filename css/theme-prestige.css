@@ -543,7 +543,11 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .vehicle .sl-btns .btn-finance:hover { border-color: var(--ph-ink); color: var(--ph-ink); }
 
 /* --- Body-type / category tiles ------------------------------------------ */
-.ph-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--ph-line-dark); }
+.ph-tiles { display: grid; grid-template-columns: repeat(var(--ph-tile-cols, 4), 1fr); gap: 1px; background: var(--ph-line-dark); }
+/* The last tile may widen to close the row. Set the spans from PHP with the
+   --ph-tile-span / --ph-tile-mspan custom properties; never inline grid-column,
+   because an inline template value beats the mobile rule below. */
+.ph-tiles .ph-tile:last-child { grid-column: span var(--ph-tile-span, 1); }
 .ph-tile {
     background: var(--ph-ink-2);
     padding: 1.8rem 1.5rem;
@@ -555,7 +559,10 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-tile:hover { background: var(--ph-ink-3); color: #fff; }
 .ph-tile .n { font-family: var(--ph-display); font-size: 1.35rem; color: #fff; }
 .ph-tile .c { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ph-brass-lt); margin-top: .35rem; }
-@media (max-width: 767.98px) { .ph-tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767.98px) {
+    .ph-tiles { grid-template-columns: repeat(2, 1fr); }
+    .ph-tiles .ph-tile:last-child { grid-column: span var(--ph-tile-mspan, 1); }
+}
 
 /* --- Reasons / numbered list --------------------------------------------- */
 .ph-reasons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--ph-line); border: 1px solid var(--ph-line); }
