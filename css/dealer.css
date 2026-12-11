@@ -32,3 +32,37 @@
     .ph-bar .logo img { height: 40px; }
 }
 
+/* --- Dark surfaces carry light text --------------------------------------
+   .text-bg-primary / .text-bg-primary-l only set colour on the container itself,
+   but theme-prestige sets colour directly on h1-h6, .h1-.h6 and .card, so headings
+   and copy inside a dark panel render dark-on-dark: black on black.
+   Rule for this site: anything inside a dark surface is white. When adding a panel,
+   put .text-bg-primary (or .text-bg-primary-l) on it and this block covers it. */
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .ph-sec--ink) {
+    color: #fff;
+}
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .ph-sec--ink)
+:is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, li, dt, dd,
+    small, strong, em, label, td, th) {
+    color: inherit;
+}
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .ph-sec--ink) a:not(.btn) {
+    color: #fff;
+    text-decoration-color: rgba(255, 255, 255, .45);
+}
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .ph-sec--ink) .btn-outline-secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .55);
+}
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .ph-sec--ink) .btn-outline-secondary:hover,
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .ph-sec--ink) .btn-outline-secondary:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+/* White-outline buttons on a light panel need the reverse, so they stay visible. */
+.ph-sec--paper .btn-outline-secondary,
+.ph-sec--paper2 .btn-outline-secondary {
+    color: var(--ph-ink);
+    border-color: rgba(17, 17, 20, .35);
+}
