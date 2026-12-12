@@ -224,3 +224,8 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):not(.ph-tile):not(.ph-sold-c
 main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
 /* The hero's own fallback colour, behind the photographs. */
 .ph-hero, .ph-hero-bg { background-color: #0b0b0e; }
+/* Remaining named surfaces from the base theme. */
+.text-bg-card { background-color: #15151c !important; color: var(--ph-text) !important; }
+.ph-sell-points { background: #15151c; border-color: var(--ph-line); }
+.table.ph-sell-table { background: transparent; }
+.table.ph-sell-table thead th { background: #1c1c24; color: var(--ph-ink); }
