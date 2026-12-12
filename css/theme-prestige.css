@@ -841,11 +841,11 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-sell-alt a { color: var(--ph-ink); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
 
 .ph-sell-form {
-    background: #fff; border: 1px solid var(--ph-line);
+    background: var(--ph-paper-2); border: 1px solid var(--ph-line);
     padding: 1.75rem; box-shadow: 0 18px 50px rgba(17, 17, 20, .10);
 }
 .ph-sell-form-title { font-family: var(--ph-display); font-size: 1.5rem; margin-bottom: .25rem; }
-.ph-sell-form-sub { font-size: .88rem; color: #6b6873; margin-bottom: 1.1rem; }
+.ph-sell-form-sub { font-size: .88rem; color: var(--ph-muted); margin-bottom: 1.1rem; }
 .ph-sell-form .form-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--ph-text); margin-bottom: .3rem; }
 .ph-sell-form .form-control, .ph-sell-form .form-select { border-radius: 0; border-color: var(--ph-line); padding: .6rem .75rem; font-size: .95rem; }
 .ph-sell-form .form-control:focus, .ph-sell-form .form-select:focus { border-color: var(--ph-ink); box-shadow: none; }
