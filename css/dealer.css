@@ -154,9 +154,9 @@
 .ph-hero-slide--static { opacity: 1; animation: none; }
 @keyframes ph-hero-fade {
     0%   { opacity: 0; }
-    6%   { opacity: 1; }
-    28%  { opacity: 1; }
-    34%  { opacity: 0; }
+    2%   { opacity: 1; }
+    31%  { opacity: 1; }
+    33%  { opacity: 0; }
     100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
