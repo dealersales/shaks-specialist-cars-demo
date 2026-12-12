@@ -30,6 +30,10 @@
     --bs-body-bg: #0d0d11;
     --bs-body-color: #e8e4dd;
     --bs-border-color: #26262f;
+    --bs-secondary-color: #9d968d;
+    --bs-secondary-bg: #15151c;
+    --bs-tertiary-bg: #15151c;
+    --bs-emphasis-color: #f7f4ef;
 }
 
 body {
@@ -229,3 +233,4 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
 .ph-sell-points { background: #15151c; border-color: var(--ph-line); }
 .table.ph-sell-table { background: transparent; }
 .table.ph-sell-table thead th { background: #1c1c24; color: var(--ph-ink); }
+.text-muted, .text-body-secondary { color: #9d968d !important; }
