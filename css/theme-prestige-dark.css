@@ -210,3 +210,14 @@ nav[aria-label="breadcrumb"] a, nav[aria-label="breadcrumb"] span {
 
 /* Skip link is focus-only; it must still be readable when it appears. */
 .skip-link, a.visually-hidden-focusable:focus { background: #15151c; color: #fff; }
+/* Bootstrap's light utility classes, which would otherwise stay white. */
+.text-bg-light, .bg-light, .bg-white, .bg-body { background-color: #15151c !important; color: var(--ph-text) !important; }
+.text-bg-light h1, .text-bg-light h2, .text-bg-light h3,
+.text-bg-light h4, .text-bg-light h5, .text-bg-light h6 { color: var(--ph-ink) !important; }
+
+/* Body links: brass on dark, white on hover. Bootstrap's default link colour
+   is the dark ink and disappears against these surfaces. */
+main a:not(.btn):not(.nav-link):not(.dropdown-item):not(.ph-tile):not(.ph-sold-card) {
+    color: var(--ph-brass-lt);
+}
+main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
