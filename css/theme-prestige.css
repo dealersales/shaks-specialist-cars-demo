@@ -437,7 +437,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     border: 1px solid var(--ph-brass);
     z-index: -1;
 }
-.ph-welcome-copy p { color: #45434c; }
+.ph-welcome-copy p { color: var(--ph-text); }
 .ph-signature {
     font-family: var(--ph-display);
     font-style: italic;
@@ -835,7 +835,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 }
 .ph-sell-lead { font-size: 1.08rem; color: #4b4952; max-width: 34rem; margin-bottom: 1.5rem; }
 .ph-sell-points { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .55rem; }
-.ph-sell-points li { display: flex; gap: .6rem; align-items: baseline; font-size: .95rem; color: #34323b; }
+.ph-sell-points li { display: flex; gap: .6rem; align-items: baseline; font-size: .95rem; color: var(--ph-text); }
 .ph-sell-points i { color: var(--ph-brass); font-size: .8rem; }
 .ph-sell-alt { font-size: .95rem; color: #4b4952; }
 .ph-sell-alt a { color: var(--ph-ink); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
