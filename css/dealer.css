@@ -133,3 +133,28 @@
     padding: .3rem .6rem; background: var(--ph-brass); color: #111114;
 }
 .ph-sold-body { padding: .9rem 1rem; }
+
+
+/* --- Hero photo rotation ---------------------------------------------------
+   Four of the dealer's own hero shots cross-fading behind the hero copy. Pure
+   CSS: each slide owns a 24s cycle and a 6s offset, so there is no timer, no
+   JavaScript and nothing to fall over. Reduced-motion users see the first. */
+.ph-hero-bg { position: relative; }
+.ph-hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: ph-hero-fade 24s linear infinite;
+}
+@keyframes ph-hero-fade {
+    0%   { opacity: 0; }
+    3%   { opacity: 1; }
+    25%  { opacity: 1; }
+    28%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ph-hero-slide { animation: none; }
+}
