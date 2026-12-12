@@ -24,7 +24,8 @@
 [data-bs-theme=light],
 [data-bs-theme=dark] {
     --ph-ink: #111114;
-    --ph-surface: #111114;   /* dark panels and solid buttons - never the text colour */
+    --ph-surface: #111114;
+    --ph-card: #fff;          /* card and panel surface - white here, dark in the dark skin */   /* dark panels and solid buttons - never the text colour */
     --ph-ink-2: #1b1b21;
     --ph-ink-3: #26262d;
     --ph-paper: #faf8f4;
@@ -220,7 +221,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     width: 100%;
 }
 .ph-bar {
-    background: #fff;
+    background: var(--ph-card);
     border-bottom: 1px solid var(--ph-line);
 }
 .ph-bar .container { min-height: 92px; }
@@ -261,7 +262,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-phone i { color: var(--ph-brass); margin-right: .45rem; }
 .ph-burger {
     border: 1px solid var(--ph-line);
-    background: #fff;
+    background: var(--ph-card);
     color: var(--ph-ink);
     width: 44px; height: 44px;
     display: inline-flex; align-items: center; justify-content: center;
@@ -379,7 +380,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 /* Search card that overlaps the hero */
 .ph-searchwrap { position: relative; z-index: 3; margin-top: -74px; padding-bottom: 0; }
 .ph-searchcard {
-    background: #fff;
+    background: var(--ph-card);
     border-top: 3px solid var(--ph-brass);
     box-shadow: 0 26px 60px rgba(10, 10, 12, .18);
     padding: 1.6rem clamp(1.2rem, 2.2vw, 2.2rem) 1.7rem;
@@ -414,7 +415,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     background: var(--ph-line);
 }
 .ph-trust-item {
-    background: #fff;
+    background: var(--ph-card);
     padding: 1.5rem 1.4rem;
     display: flex;
     gap: .9rem;
@@ -460,7 +461,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 /* --- Vehicle card restyle ------------------------------------------------- */
 .vehicle.card {
     border: 1px solid var(--ph-line);
-    background: #fff;
+    background: var(--ph-card);
     overflow: hidden;
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
@@ -537,7 +538,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 }
 .vehicle .sl-btns .btn-reserve:hover { background: #96772f; border-color: #96772f; color: #fff; }
 .vehicle .sl-btns .btn-finance {
-    background: #fff;
+    background: var(--ph-card);
     border: 1px solid var(--ph-line);
     color: var(--ph-ink);
 }
@@ -634,7 +635,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     font-size: .98rem;
     letter-spacing: .01em;
     color: var(--ph-ink);
-    background: #fff;
+    background: var(--ph-card);
     padding: 1.15rem 1.3rem;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -980,7 +981,7 @@ a.reset-btn,
 /* Review stars and the Google source badge (ported from the GA build). */
 .text-gold { color: #d9a520 !important; }
 .badge.badge-google {
-    background: #fff;
+    background: var(--ph-card);
     color: #3c4043;
     border: 1px solid #dadce0;
     font-weight: 600;
@@ -1071,7 +1072,7 @@ a.reset-btn,
 .ph-svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .ph-svc-card {
     display: flex; flex-direction: column; height: 100%;
-    background: #fff; border: 1px solid var(--ph-line);
+    background: var(--ph-card); border: 1px solid var(--ph-line);
     padding: 1.9rem 1.8rem; text-decoration: none; color: inherit;
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }

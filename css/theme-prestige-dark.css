@@ -20,7 +20,8 @@
        dark bands. In a dark skin the ink is light, so the bands are re-declared
        by name further down. */
     --ph-ink: #f7f4ef;
-    --ph-surface: #08080a;   /* dark panels - stays dark whatever the ink colour is */
+    --ph-surface: #08080a;
+    --ph-card: #15151c;   /* dark panels - stays dark whatever the ink colour is */
     --ph-ink-2: #17171d;
     --ph-ink-3: #1e1e26;
 
