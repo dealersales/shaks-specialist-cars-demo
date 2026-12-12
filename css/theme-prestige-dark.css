@@ -182,3 +182,31 @@ nav[aria-label="breadcrumb"] a, nav[aria-label="breadcrumb"] span {
 
 /* The WhatsApp floating button on the page edge. */
 .ph-float-wa, .ph-wa-float, a[href^="https://wa.me/"]:not(.btn) { color: #fff; }
+/* --- Bootstrap surfaces that carry their own defaults -------------------- */
+.accordion {
+    --bs-accordion-bg: #15151c;
+    --bs-accordion-color: var(--ph-text);
+    --bs-accordion-border-color: var(--ph-line);
+    --bs-accordion-btn-bg: #15151c;
+    --bs-accordion-btn-color: var(--ph-ink);
+    --bs-accordion-active-bg: #1c1c24;
+    --bs-accordion-active-color: #fff;
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+.accordion-item, .accordion-button { background-color: #15151c !important; }
+.accordion-item { border-color: var(--ph-line) !important; }
+
+/* The vehicle card sets its own white background at higher specificity. */
+.vehicle.card { background: #15151c; border-color: var(--ph-line); }
+.vehicle.card:hover { box-shadow: 0 18px 40px rgba(0, 0, 0, .55); }
+
+/* The fixed rail down the right edge. */
+#fixed-btns {
+    background: #15151c !important;
+    border-color: var(--ph-line) !important;
+}
+#fixed-btns .small { color: var(--ph-text) !important; }
+#fixed-btns .btn-icon { color: #fff; }
+
+/* Skip link is focus-only; it must still be readable when it appears. */
+.skip-link, a.visually-hidden-focusable:focus { background: #15151c; color: #fff; }
