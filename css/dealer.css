@@ -26,11 +26,15 @@
 
 /* Eight nav items plus the logo do not fit the theme's 2rem gap below 1400px,
    where they wrap and push the bar onto two lines. */
-@media (min-width: 992px) and (max-width: 1439px) {
-    .ph-nav { gap: 1.05rem; }
-    .ph-nav a { font-size: .74rem; }
+@media (min-width: 992px) and (max-width: 1599px) {
+    .ph-nav { gap: .95rem; }
+    .ph-nav a, .ph-nav-more-btn { font-size: .72rem; letter-spacing: .1em; white-space: nowrap; }
     .ph-bar .logo img { height: 40px; }
+    .ph-bar .btn { padding: .55rem .9rem; font-size: .68rem; }
 }
+/* Nothing in the bar may wrap to a second line - nine labels plus a dropdown
+   will not fit otherwise, and a two-line nav bar looks broken. */
+.ph-nav a, .ph-nav-more-btn { white-space: nowrap; }
 
 /* --- Dark surfaces carry light text --------------------------------------
    .text-bg-primary / .text-bg-primary-l only set colour on the container itself,
