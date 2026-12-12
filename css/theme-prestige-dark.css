@@ -154,3 +154,31 @@ hr { border-color: var(--ph-line); opacity: 1; }
 .bg-white { background-color: #15151c !important; }
 .border { border-color: var(--ph-line) !important; }
 ::selection { background: var(--ph-brass); color: #111114; }
+/* --- Fixes for rules that used --ph-ink as a surface ---------------------
+   In the light theme --ph-ink is near-black, so it could double as a button
+   background. Here it is the light ink colour, so any surface that borrowed it
+   turns white and its white label disappears. Each one is re-pointed by name. */
+.btn-whatsapp,
+.vehicle .sl-btns .btn-whatsapp {
+    background: #1f8f4e;
+    border-color: #1f8f4e;
+    color: #fff !important;
+}
+.btn-whatsapp:hover,
+.btn-whatsapp:focus,
+.vehicle .sl-btns .btn-whatsapp:hover {
+    background: #27a85c;
+    border-color: #27a85c;
+    color: #fff !important;
+}
+
+/* Breadcrumbs borrowed the ink colour too. */
+.breadcrumb, .breadcrumb-item, .breadcrumb-item a, .breadcrumb-item.active,
+nav[aria-label="breadcrumb"] a, nav[aria-label="breadcrumb"] span {
+    color: var(--ph-muted);
+}
+.breadcrumb-item a:hover { color: #fff; }
+.breadcrumb-item.active { color: var(--ph-text); }
+
+/* The WhatsApp floating button on the page edge. */
+.ph-float-wa, .ph-wa-float, a[href^="https://wa.me/"]:not(.btn) { color: #fff; }
