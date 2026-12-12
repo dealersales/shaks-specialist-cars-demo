@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Prestige — dark skin
+   Loaded after theme-prestige.css. Re-declares the surface palette so the same
+   markup reads as a dark site: paper becomes near-black, ink becomes the light
+   text colour, and every rule in the base theme that used --ph-ink as a
+   BACKGROUND is re-pointed at a dark surface below.
+
+   To go back to the light design, remove the <link> in includes/header.php.
+   Nothing else changes.
+   ========================================================================== */
+
+:root,
+[data-bs-theme=light] {
+    --ph-paper: #0d0d11;
+    --ph-paper-2: #14141a;
+    --ph-line: #26262f;
+    --ph-line-dark: rgba(255, 255, 255, .10);
+
+    /* In the base theme --ph-ink is the page's ink colour AND the colour of the
+       dark bands. In a dark skin the ink is light, so the bands are re-declared
+       by name further down. */
+    --ph-ink: #f7f4ef;
+    --ph-ink-2: #17171d;
+    --ph-ink-3: #1e1e26;
+
+    --ph-text: #e8e4dd;
+    --ph-muted: #9d968d;
+
+    --bs-body-bg: #0d0d11;
+    --bs-body-color: #e8e4dd;
+    --bs-border-color: #26262f;
+}
+
+body {
+    background: var(--ph-paper);
+    color: var(--ph-text);
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--ph-ink); }
+.lead { color: var(--ph-text); }
+.text-muted, .opacity-75 { color: var(--ph-muted); }
+
+/* --- Chrome ------------------------------------------------------------- */
+.ph-topbar { background: #08080a; color: rgba(255, 255, 255, .72); border-bottom: 1px solid #1c1c24; }
+.ph-bar { background: #0b0b0f; border-bottom: 1px solid var(--ph-line); }
+.ph-nav a { color: rgba(255, 255, 255, .74); }
+.ph-nav a:hover, .ph-nav a.active { color: #fff; }
+.ph-phone { color: #fff; }
+.ph-burger { color: #fff; border-color: rgba(255, 255, 255, .22); }
+.ph-sep { background: rgba(255, 255, 255, .18); }
+
+/* --- Sections ----------------------------------------------------------- */
+.ph-sec { background: var(--ph-paper); }
+.ph-sec--white { background: var(--ph-paper); }
+.ph-sec--paper { background: var(--ph-paper); }
+.ph-sec--paper2 { background: var(--ph-paper-2); }
+.ph-sec--ink { background: #08080a; color: rgba(255, 255, 255, .82); }
+.ph-cta-band { background: #08080a; }
+.ph-trust { background: transparent; border-bottom: 1px solid var(--ph-line); }
+.ph-trust-item { background: transparent; border-color: var(--ph-line); }
+
+/* --- Surfaces that were white ------------------------------------------- */
+.card,
+.ph-card,
+.ph-sell-option,
+.ph-partner-card,
+.ph-reason,
+.ph-searchcard,
+.accordion-item,
+.accordion-button,
+.offcanvas,
+.dropdown-menu,
+.ph-sold-card,
+.ph-booking,
+form .form-control,
+form .form-select {
+    background: #15151c;
+    color: var(--ph-text);
+    border-color: var(--ph-line);
+}
+
+.text-bg-card-l,
+.text-bg-card-d,
+.text-bg-background {
+    background-color: #15151c !important;
+    color: var(--ph-text) !important;
+}
+
+.accordion-button { background: #15151c; color: var(--ph-ink); }
+.accordion-button:not(.collapsed) { background: #1c1c24; color: #fff; box-shadow: none; }
+.accordion-button::after { filter: invert(1) opacity(.7); }
+.accordion-body { color: var(--ph-text); }
+
+.form-control, .form-select {
+    background: #101016;
+    border-color: #2b2b35;
+    color: var(--ph-text);
+}
+.form-control::placeholder { color: rgba(255, 255, 255, .38); }
+.form-label { color: var(--ph-ink); }
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn-outline-secondary {
+    color: var(--ph-text);
+    border-color: rgba(255, 255, 255, .30);
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+.btn-outline-light { border-color: rgba(255, 255, 255, .35); color: #fff; }
+.btn-outline-light:hover { background: #fff; border-color: #fff; color: #111114; }
+
+/* The card's finance button was a white pill on a white card in the light skin. */
+.vehicle .sl-btns .btn-finance {
+    background: #15151c;
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #fff;
+}
+.vehicle .sl-btns .btn-finance:hover,
+.vehicle .sl-btns .btn-finance:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+
+/* --- Tables, tiles, media ----------------------------------------------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ph-text);
+    --bs-table-border-color: var(--ph-line);
+    color: var(--ph-text);
+}
+.table > :not(caption) > * > * { background: transparent; border-color: var(--ph-line); }
+.table thead th { color: var(--ph-ink); }
+
+.ph-tile { background: var(--ph-ink-2); color: rgba(255, 255, 255, .82); }
+.ph-tile:hover { background: var(--ph-ink-3); color: #fff; }
+
+.vehicle .img { background: #191920; }
+.vehicle .sl-btns { background: transparent; }
+
+/* --- Footer ------------------------------------------------------------- */
+footer, .ph-footer { background: #08080a; color: rgba(255, 255, 255, .72); }
+footer a, .ph-footer a { color: rgba(255, 255, 255, .82); }
+footer a:hover, .ph-footer a:hover { color: #fff; }
+footer .border-top, .ph-footer .border-top { border-color: rgba(255, 255, 255, .10) !important; }
+
+/* --- Misc --------------------------------------------------------------- */
+.offcanvas-header { background: #08080a; color: #fff; }
+hr { border-color: var(--ph-line); opacity: 1; }
+.bg-white { background-color: #15151c !important; }
+.border { border-color: var(--ph-line) !important; }
+::selection { background: var(--ph-brass); color: #111114; }

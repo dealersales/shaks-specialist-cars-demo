@@ -80,3 +80,52 @@
     border-color: #fff;
     color: #111114 !important;
 }
+
+/* --- Nav: secondary group -------------------------------------------------
+   Ten top-level items do not fit beside the logo, so the lower-priority pages
+   live in a hover/focus menu. CSS only - no JS dependency, works on keyboard. */
+.ph-nav-more { position: relative; display: inline-flex; }
+.ph-nav-more-btn {
+    background: none; border: 0; padding: 0; font: inherit; color: inherit;
+    cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+}
+.ph-nav-more-btn:hover, .ph-nav-more-btn.active { color: #fff; }
+.ph-nav-more-menu {
+    position: absolute; top: calc(100% + .6rem); left: 50%; transform: translateX(-50%);
+    min-width: 190px; padding: .5rem; display: none; z-index: 60;
+    background: #15151c; border: 1px solid var(--ph-line);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.ph-nav-more-menu a {
+    display: block; padding: .55rem .8rem; font-size: .8rem;
+    letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .75);
+}
+.ph-nav-more-menu a:hover, .ph-nav-more-menu a.active { background: rgba(255, 255, 255, .06); color: #fff; }
+.ph-nav-more:hover .ph-nav-more-menu,
+.ph-nav-more:focus-within .ph-nav-more-menu { display: block; }
+
+/* --- Simple cards, steps and sold grid ------------------------------------ */
+.ph-card {
+    padding: 1.6rem 1.5rem;
+    border: 1px solid var(--ph-line);
+    background: #15151c;
+    display: flex;
+    flex-direction: column;
+}
+.ph-card-icon { font-size: 1.35rem; color: var(--ph-brass-lt); margin-bottom: .9rem; }
+
+.ph-step { padding: 1.4rem 1.4rem 1.5rem; border: 1px solid var(--ph-line); background: #15151c; }
+.ph-step-num {
+    font-family: var(--ph-display); font-size: 1.9rem; line-height: 1;
+    color: var(--ph-brass-lt); margin-bottom: .7rem;
+}
+
+.ph-sold-card { border: 1px solid var(--ph-line); background: #15151c; height: 100%; }
+.ph-sold-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #191920; }
+.ph-sold-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-sold-flag {
+    position: absolute; top: .75rem; left: .75rem;
+    font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+    padding: .3rem .6rem; background: var(--ph-brass); color: #111114;
+}
+.ph-sold-body { padding: .9rem 1rem; }
