@@ -20,6 +20,7 @@
        dark bands. In a dark skin the ink is light, so the bands are re-declared
        by name further down. */
     --ph-ink: #f7f4ef;
+    --ph-surface: #08080a;   /* dark panels - stays dark whatever the ink colour is */
     --ph-ink-2: #17171d;
     --ph-ink-3: #1e1e26;
 
@@ -221,3 +222,5 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):not(.ph-tile):not(.ph-sold-c
     color: var(--ph-brass-lt);
 }
 main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
+/* The hero's own fallback colour, behind the photographs. */
+.ph-hero, .ph-hero-bg { background-color: #0b0b0e; }

@@ -24,6 +24,7 @@
 [data-bs-theme=light],
 [data-bs-theme=dark] {
     --ph-ink: #111114;
+    --ph-surface: #111114;   /* dark panels and solid buttons - never the text colour */
     --ph-ink-2: #1b1b21;
     --ph-ink-3: #26262d;
     --ph-paper: #faf8f4;
@@ -148,7 +149,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .btn-primary,
 .btn.btn-primary,
 .btn-primary-l {
-    background-color: var(--ph-ink);
+    background-color: var(--ph-surface);
     border-color: var(--ph-ink);
     color: #fff;
 }
@@ -173,7 +174,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .btn-outline-secondary:focus,
 .btn.btn-outline-secondary:hover,
 .btn.btn-outline-secondary:focus {
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     border-color: var(--ph-ink);
     color: #fff;
     box-shadow: none !important;
@@ -191,7 +192,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- Header --------------------------------------------------------------- */
 .ph-topbar {
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     color: rgba(255, 255, 255, .78);
     font-size: .78rem;
     letter-spacing: .06em;
@@ -273,7 +274,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Offcanvas (mobile menu + mobile search) in the new palette */
 .offcanvas { background: #fff; }
-.offcanvas-header { background: var(--ph-ink); color: #fff; }
+.offcanvas-header { background: var(--ph-surface); color: #fff; }
 .offcanvas-header .offcanvas-title { color: #fff; font-family: var(--ph-display); }
 .offcanvas-header .btn-close { filter: invert(1) grayscale(1) brightness(2); }
 .offcanvas-body .navbar-nav .nav-link {
@@ -308,7 +309,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-hero {
     position: relative;
     min-height: clamp(560px, 78vh, 820px);
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -396,7 +397,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-sec--paper { background: var(--ph-paper); }
 .ph-sec--white { background: #fff; }
 .ph-sec--paper2 { background: var(--ph-paper-2); }
-.ph-sec--ink { background: var(--ph-ink); color: rgba(255, 255, 255, .82); }
+.ph-sec--ink { background: var(--ph-surface); color: rgba(255, 255, 255, .82); }
 .ph-sec--ink h2, .ph-sec--ink h3, .ph-sec--ink .h2, .ph-sec--ink .h3 { color: #fff; }
 .ph-sec--ink .ph-eyebrow { color: var(--ph-brass-lt); }
 .ph-sec-head { max-width: 46rem; margin-bottom: clamp(1.8rem, 3vw, 2.8rem); }
@@ -524,7 +525,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .vehicle .spec-box small, .vehicle .spec-box .label { color: var(--ph-muted); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
 .vehicle .sl-btns .btn { font-size: .76rem; letter-spacing: .08em; padding: .85rem .5rem; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
 .vehicle .sl-btns .btn-whatsapp {
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     border: 1px solid var(--ph-ink);
     color: #fff !important;
 }
@@ -581,7 +582,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 /* --- Sell / CTA band ------------------------------------------------------ */
 .ph-cta-band {
     position: relative;
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     color: #fff;
     overflow: hidden;
 }
@@ -612,7 +613,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-hours li.is-today { font-weight: 700; color: var(--ph-ink); }
 .ph-badge-open {
     display: inline-flex; align-items: center; gap: .45rem;
-    background: var(--ph-ink); color: #fff;
+    background: var(--ph-surface); color: #fff;
     font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
     padding: .45rem .7rem;
 }
@@ -640,7 +641,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 }
 .accordion-button:not(.collapsed) {
     color: #fff;
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     box-shadow: none !important;
 }
 .accordion-button:not(.collapsed):after { filter: invert(1); }
@@ -653,7 +654,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .accordion-body { padding: .2rem 1.3rem 1.4rem; color: #4b4952; font-size: .95rem; }
 
 /* --- Footer --------------------------------------------------------------- */
-.ph-footer { background: var(--ph-ink); color: rgba(255, 255, 255, .68); padding-top: clamp(3rem, 5vw, 4.5rem); }
+.ph-footer { background: var(--ph-surface); color: rgba(255, 255, 255, .68); padding-top: clamp(3rem, 5vw, 4.5rem); }
 .ph-footer h2, .ph-footer h3, .ph-footer .h5, .ph-footer .h6 { color: #fff; }
 .ph-footer a { color: rgba(255, 255, 255, .68); text-decoration: none; }
 .ph-footer a:hover { color: var(--ph-brass-lt); }
@@ -685,7 +686,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 #search-wrap .form-label { color: rgba(255, 255, 255, .6); }
 #stocklist { background: var(--ph-paper); }
 .page-link { border-radius: 0 !important; color: var(--ph-ink); border-color: var(--ph-line); }
-.page-item.active .page-link { background: var(--ph-ink); border-color: var(--ph-ink); }
+.page-item.active .page-link { background: var(--ph-surface); border-color: var(--ph-ink); }
 .breadcrumb-item + .breadcrumb-item::before { color: var(--ph-muted); }
 
 /* --- Vehicle detail page -------------------------------------------------- */
@@ -706,14 +707,14 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 #cookie-consent-banner .h5 { color: #fff; font-family: var(--ph-display); }
 
 /* --- Accessibility / print ------------------------------------------------ */
-.skip-link { background: var(--ph-ink); color: #fff; }
+.skip-link { background: var(--ph-surface); color: #fff; }
 @media print {
     .ph-topbar, .ph-bar, #fixed-btns, #fixed-mobile-btns, .ph-searchwrap, #cookie-consent-banner { display: none !important; }
 }
 
 /* ── Stock filter band ─────────────────────────────────────────────── */
 #search-wrap {
-    background: var(--ph-ink);
+    background: var(--ph-surface);
     border-top: 1px solid rgba(255, 255, 255, .08);
     padding: 1.6rem 0 1.8rem;
 }
@@ -852,7 +853,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-sell-more summary::marker { color: var(--ph-brass); }
 
 .ph-band-paper { background: var(--ph-paper-2); }
-.ph-band-ink { background: var(--ph-ink); color: #fff; position: relative; z-index: 1; }
+.ph-band-ink { background: var(--ph-surface); color: #fff; position: relative; z-index: 1; }
 
 .ph-sell-contrast { border: 1px solid var(--ph-line); }
 .ph-sell-yes, .ph-sell-no { padding: 1.1rem 1.2rem; }
@@ -872,7 +873,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-sell-option-tag {
     display: inline-block; margin-bottom: .9rem;
     font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
-    background: var(--ph-ink); color: #fff; padding: .35rem .6rem;
+    background: var(--ph-surface); color: #fff; padding: .35rem .6rem;
 }
 .ph-sell-option:nth-child(1) .ph-sell-option-tag { background: var(--ph-brass); }
 
@@ -1094,7 +1095,7 @@ a.reset-btn,
 .ph-svc-feature .price { font-family: var(--ph-display); font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1; color: #fff; }
 .ph-svc-feature .price small { display: block; font-family: var(--ph-body); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-top: .55rem; }
 
-.ph-svc-book { background: var(--ph-ink); color: #fff; padding: 2rem; }
+.ph-svc-book { background: var(--ph-surface); color: #fff; padding: 2rem; }
 .ph-svc-book h2, .ph-svc-book h3 { color: #fff; }
 .ph-svc-book p { color: rgba(255,255,255,.68); }
 .ph-svc-book .ph-svc-fact { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: .9rem; }
