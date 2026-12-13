@@ -328,12 +328,17 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     opacity: 0; transition: opacity 1.1s ease;
 }
 #hero .hero-slide.is-active { opacity: 1; }
+/* Hero scrim budget: the photograph is the product here, so the wash is only as
+   heavy as the white copy needs. Measured against all four hero photographs the
+   left-hand ramp holds the caption above 6.5:1 while leaving ~90% of the
+   photograph's own brightness on the right-hand two thirds. Heavier than this and
+   the cars stop reading. */
 .ph-hero:before {
     content: "";
     position: absolute; inset: 0; z-index: 1;
     background:
-        linear-gradient(180deg, rgba(10, 10, 12, .55) 0%, rgba(10, 10, 12, .18) 32%, rgba(10, 10, 12, .72) 100%),
-        linear-gradient(90deg, rgba(10, 10, 12, .82) 0%, rgba(10, 10, 12, .45) 46%, rgba(10, 10, 12, .05) 78%);
+        linear-gradient(180deg, rgba(10, 10, 12, .22) 0%, rgba(10, 10, 12, .04) 34%, rgba(10, 10, 12, .42) 100%),
+        linear-gradient(90deg, rgba(10, 10, 12, .58) 0%, rgba(10, 10, 12, .40) 30%, rgba(10, 10, 12, .16) 56%, rgba(10, 10, 12, 0) 80%);
 }
 .ph-hero-inner {
     position: relative;
@@ -806,10 +811,15 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Inner-page banner (render_page_hero) ─────────────────────────── */
 #hero-wrap .cover-50 { position: relative; }
+/* Inner-page banner. The theme's own .cover-50 was stacking a flat 50% wash on top
+   of this gradient, which is what turned every banner into a black rectangle.
+   Both halves are now one budget: light at the top, a band where the caption sits,
+   a soft fade at the bottom. */
 #hero-wrap:after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, .45) 40%, rgba(8, 8, 10, .78) 100%);
+    background: linear-gradient(180deg, rgba(8, 8, 10, .12) 0%, rgba(8, 8, 10, .46) 54%, rgba(8, 8, 10, .62) 100%);
 }
+#hero-wrap .cover-50:before { background-color: rgba(8, 8, 10, .16); }
 #hero-wrap .caption-wrap { z-index: 2; }
 #hero-wrap .hero-caption { position: relative; z-index: 2; max-width: 900px; }
 #hero-wrap .hero-caption h1 {

@@ -245,11 +245,13 @@
 
 /* --- Home hero scrim -----------------------------------------------------
    A light car on a bright forecourt leaves the white hero copy floating, so
-   the photograph is darkened from the bottom left, where the words sit. */
+   the photograph is darkened from the bottom left, where the words sit.
+   Kept light: the theme's own scrim above does most of the work and the two
+   together were eating the photograph. */
 .ph-hero-bg::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .10) 100%);
+    background: linear-gradient(90deg, rgba(0, 0, 0, .34) 0%, rgba(0, 0, 0, .12) 45%, rgba(0, 0, 0, .01) 100%);
     pointer-events: none;
 }
 
