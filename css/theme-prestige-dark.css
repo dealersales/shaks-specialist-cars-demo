@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Prestige — dark skin
+   Loaded after theme-prestige.css. Re-declares the surface palette so the same
+   markup reads as a dark site: paper becomes near-black, ink becomes the light
+   text colour, and every rule in the base theme that used --ph-ink as a
+   BACKGROUND is re-pointed at a dark surface below.
+
+   To go back to the light design, remove the <link> in includes/header.php.
+   Nothing else changes.
+   ========================================================================== */
+
+:root,
+[data-bs-theme=light] {
+    --ph-paper: #0d0d11;
+    --ph-paper-2: #14141a;
+    --ph-line: #26262f;
+    --ph-line-dark: rgba(255, 255, 255, .10);
+
+    /* In the base theme --ph-ink is the page's ink colour AND the colour of the
+       dark bands. In a dark skin the ink is light, so the bands are re-declared
+       by name further down. */
+    --ph-ink: #f7f4ef;
+    --ph-surface: #08080a;
+    --ph-card: #15151c;   /* dark panels - stays dark whatever the ink colour is */
+    --ph-ink-2: #17171d;
+    --ph-ink-3: #1e1e26;
+
+    --ph-text: #e8e4dd;
+    --ph-muted: #9d968d;
+
+    --bs-body-bg: #0d0d11;
+    --bs-body-color: #e8e4dd;
+    --bs-border-color: #26262f;
+    --bs-secondary-color: #9d968d;
+    --bs-secondary-bg: #15151c;
+    --bs-tertiary-bg: #15151c;
+    --bs-emphasis-color: #f7f4ef;
+}
+
+body {
+    background: var(--ph-paper);
+    color: var(--ph-text);
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--ph-ink); }
+.lead { color: var(--ph-text); }
+.text-muted, .opacity-75 { color: var(--ph-muted); }
+
+/* --- Chrome ------------------------------------------------------------- */
+.ph-topbar { background: #08080a; color: rgba(255, 255, 255, .72); border-bottom: 1px solid #1c1c24; }
+.ph-bar { background: #0b0b0f; border-bottom: 1px solid var(--ph-line); }
+.ph-nav a { color: rgba(255, 255, 255, .74); }
+.ph-nav a:hover, .ph-nav a.active { color: #fff; }
+.ph-phone { color: #fff; }
+.ph-burger { color: #fff; border-color: rgba(255, 255, 255, .22); }
+.ph-sep { background: rgba(255, 255, 255, .18); }
+
+/* --- Sections ----------------------------------------------------------- */
+.ph-sec { background: var(--ph-paper); }
+.ph-sec--white { background: var(--ph-paper); }
+.ph-sec--paper { background: var(--ph-paper); }
+.ph-sec--paper2 { background: var(--ph-paper-2); }
+.ph-sec--ink { background: #08080a; color: rgba(255, 255, 255, .82); }
+.ph-cta-band { background: #08080a; }
+.ph-trust { background: transparent; border-bottom: 1px solid var(--ph-line); }
+.ph-trust-item { background: transparent; border-color: var(--ph-line); }
+
+/* --- Surfaces that were white ------------------------------------------- */
+.card,
+.ph-card,
+.ph-sell-option,
+.ph-partner-card,
+.ph-reason,
+.ph-searchcard,
+.accordion-item,
+.accordion-button,
+.offcanvas,
+.dropdown-menu,
+.ph-sold-card,
+.ph-booking,
+form .form-control,
+form .form-select {
+    background: #15151c;
+    color: var(--ph-text);
+    border-color: var(--ph-line);
+}
+
+.text-bg-card-l,
+.text-bg-card-d,
+.text-bg-background {
+    background-color: #15151c !important;
+    color: var(--ph-text) !important;
+}
+
+.accordion-button { background: #15151c; color: var(--ph-ink); }
+.accordion-button:not(.collapsed) { background: #1c1c24; color: #fff; box-shadow: none; }
+.accordion-button::after { filter: invert(1) opacity(.7); }
+.accordion-body { color: var(--ph-text); }
+
+.form-control, .form-select {
+    background: #101016;
+    border-color: #2b2b35;
+    color: var(--ph-text);
+}
+.form-control::placeholder { color: rgba(255, 255, 255, .38); }
+.form-label { color: var(--ph-ink); }
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn-outline-secondary {
+    color: var(--ph-text);
+    border-color: rgba(255, 255, 255, .30);
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+.btn-outline-light { border-color: rgba(255, 255, 255, .35); color: #fff; }
+.btn-outline-light:hover { background: #fff; border-color: #fff; color: #111114; }
+
+/* The card's finance button was a white pill on a white card in the light skin. */
+.vehicle .sl-btns .btn-finance {
+    background: #15151c;
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #fff;
+}
+.vehicle .sl-btns .btn-finance:hover,
+.vehicle .sl-btns .btn-finance:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+
+/* --- Tables, tiles, media ----------------------------------------------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ph-text);
+    --bs-table-border-color: var(--ph-line);
+    color: var(--ph-text);
+}
+.table > :not(caption) > * > * { background: transparent; border-color: var(--ph-line); }
+.table thead th { color: var(--ph-ink); }
+
+.ph-tile { background: var(--ph-ink-2); color: rgba(255, 255, 255, .82); }
+.ph-tile:hover { background: var(--ph-ink-3); color: #fff; }
+
+.vehicle .img { background: #191920; }
+.vehicle .sl-btns { background: transparent; }
+
+/* --- Footer ------------------------------------------------------------- */
+footer, .ph-footer { background: #08080a; color: rgba(255, 255, 255, .72); }
+footer a, .ph-footer a { color: rgba(255, 255, 255, .82); }
+footer a:hover, .ph-footer a:hover { color: #fff; }
+footer .border-top, .ph-footer .border-top { border-color: rgba(255, 255, 255, .10) !important; }
+
+/* --- Misc --------------------------------------------------------------- */
+.offcanvas-header { background: #08080a; color: #fff; }
+hr { border-color: var(--ph-line); opacity: 1; }
+.bg-white { background-color: #15151c !important; }
+.border { border-color: var(--ph-line) !important; }
+::selection { background: var(--ph-brass); color: #111114; }
+/* --- Fixes for rules that used --ph-ink as a surface ---------------------
+   In the light theme --ph-ink is near-black, so it could double as a button
+   background. Here it is the light ink colour, so any surface that borrowed it
+   turns white and its white label disappears. Each one is re-pointed by name. */
+.btn-whatsapp,
+.vehicle .sl-btns .btn-whatsapp {
+    background: #1f8f4e;
+    border-color: #1f8f4e;
+    color: #fff !important;
+}
+.btn-whatsapp:hover,
+.btn-whatsapp:focus,
+.vehicle .sl-btns .btn-whatsapp:hover {
+    background: #27a85c;
+    border-color: #27a85c;
+    color: #fff !important;
+}
+
+/* Breadcrumbs borrowed the ink colour too. */
+.breadcrumb, .breadcrumb-item, .breadcrumb-item a, .breadcrumb-item.active,
+nav[aria-label="breadcrumb"] a, nav[aria-label="breadcrumb"] span {
+    color: var(--ph-muted);
+}
+.breadcrumb-item a:hover { color: #fff; }
+.breadcrumb-item.active { color: var(--ph-text); }
+
+/* The WhatsApp floating button on the page edge. */
+.ph-float-wa, .ph-wa-float, a[href^="https://wa.me/"]:not(.btn) { color: #fff; }
+/* --- Bootstrap surfaces that carry their own defaults -------------------- */
+.accordion {
+    --bs-accordion-bg: #15151c;
+    --bs-accordion-color: var(--ph-text);
+    --bs-accordion-border-color: var(--ph-line);
+    --bs-accordion-btn-bg: #15151c;
+    --bs-accordion-btn-color: var(--ph-ink);
+    --bs-accordion-active-bg: #1c1c24;
+    --bs-accordion-active-color: #fff;
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+.accordion-item, .accordion-button { background-color: #15151c !important; }
+.accordion-item { border-color: var(--ph-line) !important; }
+
+/* The vehicle card sets its own white background at higher specificity. */
+.vehicle.card { background: #15151c; border-color: var(--ph-line); }
+.vehicle.card:hover { box-shadow: 0 18px 40px rgba(0, 0, 0, .55); }
+
+/* The fixed rail down the right edge. */
+#fixed-btns {
+    background: #15151c !important;
+    border-color: var(--ph-line) !important;
+}
+#fixed-btns .small { color: var(--ph-text) !important; }
+#fixed-btns .btn-icon { color: #fff; }
+
+/* Skip link is focus-only; it must still be readable when it appears. */
+.skip-link, a.visually-hidden-focusable:focus { background: #15151c; color: #fff; }
+/* Bootstrap's light utility classes, which would otherwise stay white. */
+.text-bg-light, .bg-light, .bg-white, .bg-body { background-color: #15151c !important; color: var(--ph-text) !important; }
+.text-bg-light h1, .text-bg-light h2, .text-bg-light h3,
+.text-bg-light h4, .text-bg-light h5, .text-bg-light h6 { color: var(--ph-ink) !important; }
+
+/* Body links: brass on dark, white on hover. Bootstrap's default link colour
+   is the dark ink and disappears against these surfaces. */
+main a:not(.btn):not(.nav-link):not(.dropdown-item):not(.ph-tile):not(.ph-sold-card) {
+    color: var(--ph-brass-lt);
+}
+main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
+/* The hero's own fallback colour, behind the photographs. */
+.ph-hero, .ph-hero-bg { background-color: #0b0b0e; }
+/* Remaining named surfaces from the base theme. */
+.text-bg-card { background-color: #15151c !important; color: var(--ph-text) !important; }
+.ph-sell-points { background: #15151c; border-color: var(--ph-line); }
+.table.ph-sell-table { background: transparent; }
+.table.ph-sell-table thead th { background: #1c1c24; color: var(--ph-ink); }
+.text-muted, .text-body-secondary { color: #9d968d !important; }
+
+/* --- Logo ---------------------------------------------------------------
+   The standard logo carries near-black letters, which vanish on this skin.
+   Both files are in the header; only one is shown at a time. */
+.logo-on-dark { display: inline-block !important; }
+.logo-on-light { display: none !important; }
+.ph-bar .logo img.logo-on-light { display: none !important; }
+.ph-bar .logo img.logo-on-dark { display: inline-block !important; }
+
+/* --- Form text and placeholders ----------------------------------------
+   Placeholder grey is Bootstrap's light-theme colour and disappears here. */
+.form-control, .form-select, textarea, input[type="text"], input[type="email"], input[type="tel"] {
+    background-color: #17171d;
+    border-color: var(--ph-line);
+    color: var(--ph-text);
+}
+.form-control:focus, .form-select:focus, textarea:focus {
+    background-color: #1c1c24;
+    border-color: var(--ph-brass);
+    color: #fff;
+    box-shadow: 0 0 0 2px rgba(201, 168, 103, .22);
+}
+.form-control::placeholder, .form-select::placeholder, textarea::placeholder, .form-floating label {
+    color: rgba(255, 255, 255, .58) !important;
+    opacity: 1;
+}
+.form-label, .ph-sell-form .form-label { color: #fff; }
+.form-text, .form-check-label { color: var(--ph-muted); }
+
+/* --- Solid buttons ------------------------------------------------------
+   btn-primary was the ink colour, so it painted black on a black page. */
+.btn.btn-primary {
+    background: var(--ph-brass);
+    border-color: var(--ph-brass);
+    color: #111114;
+}
+.btn.btn-primary:hover, .btn.btn-primary:focus {
+    background: var(--ph-brass-lt);
+    border-color: var(--ph-brass-lt);
+    color: #111114;
+}
+
+/* --- Reviews: the Google badge ----------------------------------------- */
+.badge-google {
+    background: #17171d !important;
+    color: #fff !important;
+    border: 1px solid var(--ph-line);
+}
+.badge-google i, .badge-google .fa-google { color: #4285f4; }
+
+/* --- Testimonial and review cards -------------------------------------- */
+.ph-quote, .ph-review, .ph-review-card {
+    background: #15151c;
+    border-color: var(--ph-line);
+    color: var(--ph-text);
+}
+
+/* --- Outline CTAs become solid white ------------------------------------
+   An outline button on a near-black page reads as a black box with a thin
+   edge. On this skin every one of them is a white button with black text. */
+.btn.btn-outline-secondary,
+.btn.btn-outline-light,
+.btn.btn-outline-primary,
+.btn.btn-outline-dark {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #111114 !important;
+}
+.btn.btn-outline-secondary:hover,
+.btn.btn-outline-secondary:focus,
+.btn.btn-outline-light:hover,
+.btn.btn-outline-light:focus,
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:focus,
+.btn.btn-outline-dark:hover,
+.btn.btn-outline-dark:focus {
+    background: #e6e1d8 !important;
+    border-color: #e6e1d8 !important;
+    color: #111114 !important;
+}
+
+/* --- FAQ accordion arrows ----------------------------------------------
+   These are Font Awesome glyphs, not background images: the base stylesheet
+   forces `background-image: none !important`, so the arrow is coloured, not
+   swapped. Red at rest, white on hover. */
+.accordion .accordion-button:after,
+.accordion-button:after {
+    filter: none !important;
+    color: #d70910 !important;
+    opacity: 1 !important;
+}
+.accordion .accordion-button:not(.collapsed):after {
+    color: #d70910 !important;
+}
+.accordion .accordion-button:hover:after,
+.accordion .accordion-button:focus:after {
+    color: #fff !important;
+}
+.accordion-button:not(.collapsed) {
+    background-color: #1c1c24;
+    color: #fff;
+}
+
+/* --- Car-card finance CTA ----------------------------------------------
+   It was painting the card colour (21,21,28): a black button on a black card.
+   Every CTA that is not brand red, WhatsApp green or a photograph is white
+   with black text on this skin. */
+.vehicle .sl-btns .btn.btn-finance,
+.btn.btn-finance {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #111114 !important;
+}
+.vehicle .sl-btns .btn.btn-finance:hover,
+.btn.btn-finance:hover,
+.btn.btn-finance:focus {
+    background: #e6e1d8 !important;
+    border-color: #e6e1d8 !important;
+    color: #111114 !important;
+}
+
+/* --- Solid red CTAs: white on hover, red label ---------------------------
+   The base stylesheet lightened red to a brighter red-orange on hover. */
+.btn.btn-secondary:hover,
+.btn.btn-secondary:focus,
+.btn.btn-reserve:hover,
+.btn.btn-reserve:focus,
+.vehicle .sl-btns .btn.btn-reserve:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #d70910 !important;
+}
+
+/* The stock Search button carries a count chip with its own translucent white
+   box; on a white hover the chip went white on white. */
+#search-wrap .btn-secondary:hover .total-count,
+#search-wrap .btn-secondary:focus .total-count {
+    background: rgba(17, 17, 20, .12) !important;
+    color: #111114 !important;
+}
+
+/* Same for the rail: red tile, white on hover. */
+#fixed-btns .btn-secondary:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #d70910 !important;
+}
