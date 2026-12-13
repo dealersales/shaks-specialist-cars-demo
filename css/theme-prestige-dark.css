@@ -291,3 +291,48 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
     border-color: var(--ph-line);
     color: var(--ph-text);
 }
+
+/* --- Outline CTAs become solid white ------------------------------------
+   An outline button on a near-black page reads as a black box with a thin
+   edge. On this skin every one of them is a white button with black text. */
+.btn.btn-outline-secondary,
+.btn.btn-outline-light,
+.btn.btn-outline-primary,
+.btn.btn-outline-dark {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+.btn.btn-outline-secondary:hover,
+.btn.btn-outline-secondary:focus,
+.btn.btn-outline-light:hover,
+.btn.btn-outline-light:focus,
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:focus,
+.btn.btn-outline-dark:hover,
+.btn.btn-outline-dark:focus {
+    background: #e6e1d8;
+    border-color: #e6e1d8;
+    color: #111114;
+}
+
+/* --- FAQ accordion arrows ----------------------------------------------
+   They were the Bootstrap default chevron, near-black on a grey header. */
+.accordion {
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23D70910' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23D70910' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+.accordion-button::after,
+.accordion-button:not(.collapsed)::after {
+    filter: none;
+    background-image: var(--bs-accordion-btn-icon);
+}
+.accordion-button:hover::after,
+.accordion-button:focus::after,
+.accordion-button:not(.collapsed):hover::after {
+    filter: brightness(0) invert(1);
+}
+.accordion-button:not(.collapsed) {
+    background-color: #1c1c24;
+    color: #fff;
+}

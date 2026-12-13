@@ -745,7 +745,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     background-color: #17171d;
     /* The arrow needs an explicit size or the browser tiles it at 300x150,
        which is what filled the filter fields with chevrons. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23c9a867'%3E%3Cpath d='M8 11 3 6h10z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23D70910'%3E%3Cpath d='M8 11 3 6h10z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right .85rem center;
     background-size: 14px 10px;

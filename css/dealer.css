@@ -252,3 +252,42 @@
     background: linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .10) 100%);
     pointer-events: none;
 }
+
+/* --- Social icons -------------------------------------------------------
+   The links carry no styling of their own, so they were running together in
+   one grey line. Each one is now a spaced circle. */
+.social { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 50%;
+    color: #fff;
+    font-size: .95rem;
+    line-height: 1;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.social a:hover, .social a:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+
+/* Search button: white on hover, black label. */
+#search-wrap .btn-secondary:hover,
+#search-wrap .btn-secondary:focus {
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+
+/* The rail's Search tile is the same treatment as the other CTAs. */
+#fixed-btns .btn-primary,
+#fixed-btns .btn-primary:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #111114 !important;
+}
