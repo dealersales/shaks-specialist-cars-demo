@@ -337,3 +337,21 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
     background-color: #1c1c24;
     color: #fff;
 }
+
+/* --- Car-card finance CTA ----------------------------------------------
+   It was painting the card colour (21,21,28): a black button on a black card.
+   Every CTA that is not brand red, WhatsApp green or a photograph is white
+   with black text on this skin. */
+.vehicle .sl-btns .btn.btn-finance,
+.btn.btn-finance {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #111114 !important;
+}
+.vehicle .sl-btns .btn.btn-finance:hover,
+.btn.btn-finance:hover,
+.btn.btn-finance:focus {
+    background: #e6e1d8 !important;
+    border-color: #e6e1d8 !important;
+    color: #111114 !important;
+}
