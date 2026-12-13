@@ -229,3 +229,9 @@
     border-color: #d70910 !important;
     color: #fff !important;
 }
+
+/* --- Page hero scrim -----------------------------------------------------
+   The inner-page heroes put white text straight onto a photograph. With a
+   bright forecourt shot the caption disappears, so the photo gets a scrim. */
+#hero-wrap .caption-wrap { background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .6)); }
+#hero-wrap .hero-caption h1 span { color: var(--ph-brass-lt); opacity: 1; }
