@@ -720,6 +720,17 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 #cookie-consent-banner { background: var(--ph-surface) !important; color: rgba(255, 255, 255, .78); border-radius: 0; }
 #cookie-consent-banner .h5 { color: #fff; font-family: var(--ph-display); }
 
+/* The mobile action bar is pinned to the bottom edge, so a bottom-0 banner put its own
+   buttons underneath it — Accept All was covered on a phone and could not be tapped.
+   Lift the banner clear of the bar, and cap its height so a landscape phone can scroll it. */
+@media (max-width: 991.98px) {
+    #cookie-consent-banner {
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+    }
+}
+
 /* --- Accessibility / print ------------------------------------------------ */
 .skip-link { background: var(--ph-surface); color: #fff; }
 @media print {
