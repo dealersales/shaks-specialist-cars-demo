@@ -355,3 +355,27 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
     border-color: #e6e1d8 !important;
     color: #111114 !important;
 }
+
+/* --- Solid red CTAs: white on hover, red label ---------------------------
+   The base stylesheet lightened red to a brighter red-orange on hover. */
+.btn.btn-secondary:hover,
+.btn.btn-secondary:focus {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #d70910 !important;
+}
+
+/* The stock Search button carries a count chip with its own translucent white
+   box; on a white hover the chip went white on white. */
+#search-wrap .btn-secondary:hover .total-count,
+#search-wrap .btn-secondary:focus .total-count {
+    background: rgba(17, 17, 20, .12) !important;
+    color: #111114 !important;
+}
+
+/* Same for the rail: red tile, white on hover. */
+#fixed-btns .btn-secondary:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #d70910 !important;
+}
