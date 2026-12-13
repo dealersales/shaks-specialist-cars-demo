@@ -337,8 +337,8 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     content: "";
     position: absolute; inset: 0; z-index: 1;
     background:
-        linear-gradient(180deg, rgba(10, 10, 12, .22) 0%, rgba(10, 10, 12, .04) 34%, rgba(10, 10, 12, .42) 100%),
-        linear-gradient(90deg, rgba(10, 10, 12, .58) 0%, rgba(10, 10, 12, .40) 30%, rgba(10, 10, 12, .16) 56%, rgba(10, 10, 12, 0) 80%);
+        linear-gradient(180deg, rgba(10, 10, 12, .22) 0%, rgba(10, 10, 12, .04) 34%, rgba(10, 10, 12, .55) 100%),
+        linear-gradient(90deg, rgba(10, 10, 12, .58) 0%, rgba(10, 10, 12, .44) 30%, rgba(10, 10, 12, .20) 56%, rgba(10, 10, 12, 0) 80%);
 }
 .ph-hero-inner {
     position: relative;
@@ -347,6 +347,14 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4.5rem);
 }
 .ph-hero-copy { max-width: 40rem; color: #fff; }
+/* The copy sits on a photograph that now reads at ~62% of its own brightness, so
+   the words carry a shadow rather than a heavier scrim doing it. */
+.ph-hero-copy h1,
+.ph-hero-copy .ph-hero-title,
+.ph-hero-copy p,
+.ph-hero-copy .ph-eyebrow {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .60), 0 2px 22px rgba(0, 0, 0, .45);
+}
 .ph-eyebrow {
     display: inline-flex;
     align-items: center;
