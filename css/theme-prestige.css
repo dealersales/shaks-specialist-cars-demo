@@ -607,9 +607,11 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-cta-band:before {
     content: "";
     position: absolute; inset: 0;
+    z-index: 1;                          /* the .bg div comes after this in the DOM and
+                                            was painting straight over the scrim */
     background: linear-gradient(90deg, rgba(8, 8, 10, .97) 0%, rgba(8, 8, 10, .93) 40%, rgba(8, 8, 10, .55) 72%, rgba(8, 8, 10, .35) 100%);
 }
-.ph-cta-band .inner { position: relative; padding: clamp(3rem, 6vw, 5rem) 0; }
+.ph-cta-band .inner { position: relative; z-index: 2; padding: clamp(3rem, 6vw, 5rem) 0; }
 .ph-cta-band h2 { color: #fff; max-width: 30rem; }
 .ph-cta-band p { color: rgba(255, 255, 255, .75); max-width: 32rem; }
 
