@@ -604,6 +604,10 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
 }
+/* FAQ rail: the whole right-hand column sticks as one block. The aside inside it
+   must not stick on its own or the "Still Have Questions?" card slides under it. */
+.faq-rail #aside { position: static; top: auto; }
+
 .ph-cta-band:before {
     content: "";
     position: absolute; inset: 0;
