@@ -299,9 +299,9 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
 .btn.btn-outline-light,
 .btn.btn-outline-primary,
 .btn.btn-outline-dark {
-    background: #fff;
-    border-color: #fff;
-    color: #111114;
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #111114 !important;
 }
 .btn.btn-outline-secondary:hover,
 .btn.btn-outline-secondary:focus,
@@ -311,9 +311,9 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
 .btn.btn-outline-primary:focus,
 .btn.btn-outline-dark:hover,
 .btn.btn-outline-dark:focus {
-    background: #e6e1d8;
-    border-color: #e6e1d8;
-    color: #111114;
+    background: #e6e1d8 !important;
+    border-color: #e6e1d8 !important;
+    color: #111114 !important;
 }
 
 /* --- FAQ accordion arrows ----------------------------------------------
