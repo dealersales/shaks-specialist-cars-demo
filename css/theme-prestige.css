@@ -733,6 +733,9 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
     color: var(--ph-brass-lt);
     margin-bottom: .45rem;
 }
+/* Two logo files sit in the header; the light skin shows the ink one. */
+.logo-on-dark { display: none; }
+
 #search-wrap .form-select {
     height: 52px;
     padding: .5rem 2.2rem .5rem .9rem;

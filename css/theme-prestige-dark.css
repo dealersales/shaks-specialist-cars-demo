@@ -239,8 +239,10 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
 /* --- Logo ---------------------------------------------------------------
    The standard logo carries near-black letters, which vanish on this skin.
    Both files are in the header; only one is shown at a time. */
-.logo-on-dark { display: inline-block; }
-.logo-on-light { display: none; }
+.logo-on-dark { display: inline-block !important; }
+.logo-on-light { display: none !important; }
+.ph-bar .logo img.logo-on-light { display: none !important; }
+.ph-bar .logo img.logo-on-dark { display: inline-block !important; }
 
 /* --- Form text and placeholders ----------------------------------------
    Placeholder grey is Bootstrap's light-theme colour and disappears here. */
