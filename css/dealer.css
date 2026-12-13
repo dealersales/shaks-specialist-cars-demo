@@ -190,6 +190,7 @@
 }
 .ph-badge-open .d, .ph-dot { background: #08210f !important; border-color: #08210f !important; }
 .ph-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.ph-badge-open.is-closed,
 .ph-open-state.is-closed,
 .ph-dot.is-closed {
     background: #b3261e !important;
@@ -199,7 +200,7 @@
 
 /* --- WhatsApp CTAs, both of them, in WhatsApp green ----------------------- */
 .btn-whatsapp,
-.vehicle .sl-btns .btn-whatsapp,
+.vehicle .sl-btns .btn.btn-whatsapp,
 #fixed-btns a[href*="wa.me"] .btn,
 #fixed-btns a[href*="whatsapp"] .btn,
 .ph-chat-btn {
@@ -209,7 +210,7 @@
     font-weight: 700;
 }
 .btn-whatsapp:hover, .btn-whatsapp:focus,
-.vehicle .sl-btns .btn-whatsapp:hover,
+.vehicle .sl-btns .btn.btn-whatsapp:hover,
 #fixed-btns a[href*="wa.me"]:hover .btn,
 .ph-chat-btn:hover {
     background: #1fbf5b !important;
@@ -235,3 +236,19 @@
    bright forecourt shot the caption disappears, so the photo gets a scrim. */
 #hero-wrap .caption-wrap { background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .6)); }
 #hero-wrap .hero-caption h1 span { color: var(--ph-brass-lt); opacity: 1; }
+
+/* The card's WhatsApp label was inheriting the card's white text. */
+.vehicle .sl-btns .btn.btn-whatsapp,
+.vehicle .sl-btns .btn.btn-whatsapp:visited {
+    color: #08210f !important;
+}
+
+/* --- Home hero scrim -----------------------------------------------------
+   A light car on a bright forecourt leaves the white hero copy floating, so
+   the photograph is darkened from the bottom left, where the words sit. */
+.ph-hero-bg::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .10) 100%);
+    pointer-events: none;
+}
