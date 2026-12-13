@@ -32,11 +32,11 @@
     <!-- Custom Styles -->
     <link href="css/style.css?v=1793957662" rel="stylesheet">
     <!-- Prestige theme skin (loaded last so it wins) -->
-    <link href="css/theme-prestige.css?v=1797088761" rel="stylesheet">
+    <link href="css/theme-prestige.css?v=1797164532" rel="stylesheet">
     <!-- Dealer skin: SSC accent red over the theme's ink/paper base -->
-    <link href="css/dealer.css?v=1797089479" rel="stylesheet">
+    <link href="css/dealer.css?v=1797164542" rel="stylesheet">
     <!-- Dark skin: re-declares the palette. Remove this line to go back to light. -->
-    <link href="css/theme-prestige-dark.css?v=1797088373" rel="stylesheet">
+    <link href="css/theme-prestige-dark.css?v=1797164542" rel="stylesheet">
     <!-- Font Awesome (core + solid + brands only) -->
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" onload="this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" onload="this.rel='stylesheet'">
@@ -74,7 +74,7 @@
                                 "geo": {"@type": "GeoCoordinates", "latitude": 53.6501853, "longitude": -1.7794174},
                                 "hasMap": "https://www.google.com/maps/search/?api=1&query=Shaks%20Specialist%20Cars%20Huddersfield%20HD1%206AP",
                 "openingHoursSpecification": [{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"17:00"}],
-                "sameAs": ["https://www.facebook.com/shaks.specialistcars","https://www.instagram.com/shakssc/"]            },
+                "sameAs": ["https://www.facebook.com/shaks.specialistcars","https://www.instagram.com/shakssc/","https://www.snapchat.com/add/ssc-1","https://www.linkedin.com/company/shaks-specialist-cars-ltd"]            },
             {
                 "@type": "WebSite",
                 "@id": "https://dealersales.github.io/shaks-specialist-cars-demo/#website",
@@ -170,7 +170,7 @@
             <div class="d-flex align-items-center">
                 <a href="https://www.google.com/maps/search/?api=1&query=Eehad%20House%2C%20Northgate%2C%20Huddersfield%2C%20HD1%206AP" target="_blank" rel="noopener"><i class="fa-solid fa-fw fa-location-dot me-2"></i>Huddersfield, West Yorkshire</a>
                 <span class="ph-sep"></span>
-                <span><span class="ph-dot"></span>Open now &middot; 10:00 am - 05:00 pm</span>
+                <span><span class="ph-dot is-closed"></span>Closed now &middot; Closed today</span>
             </div>
             <div class="d-flex align-items-center">
                 <a href="sell-your-car.html">Sell your car</a>
@@ -187,7 +187,8 @@
             </button>
 
             <a class="logo py-2" rel="home" href="index.html" aria-label="Shaks Specialist Cars home">
-                <img src="assets/logo.png" alt="Shaks Specialist Cars" title="Shaks Specialist Cars" width="560" height="144">
+                <img class="logo-on-light" src="assets/logo.png" alt="Shaks Specialist Cars" title="Shaks Specialist Cars" width="560" height="144">
+                <img class="logo-on-dark" src="assets/logo-light.png" alt="Shaks Specialist Cars" title="Shaks Specialist Cars" width="560" height="144">
             </a>
 
             <nav class="ph-nav d-none d-lg-flex align-items-center mx-auto" aria-label="Main navigation">
@@ -244,8 +245,8 @@
             <a class="btn btn-secondary w-100 mb-2" href="stock.html">View Stock</a>
             <a class="btn btn-outline-secondary w-100 mb-4" href="tel:+441484480777"><i class="fa-solid fa-fw fa-phone me-2"></i>01484 480777</a>
             <div class="small" style="color:var(--ph-muted)">Eehad House, Northgate, Huddersfield, HD1 6AP</div>
-            <div class="small" style="color:var(--ph-muted)">10:00 am - 05:00 pm</div>
-                        <div class="social mt-3"><a href="https://www.facebook.com/shaks.specialistcars" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></div>
+            <div class="small" style="color:var(--ph-muted)">Closed today</div>
+                        <div class="social mt-3"><a href="https://www.facebook.com/shaks.specialistcars" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/shakssc/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.snapchat.com/add/ssc-1" target="_blank" rel="noopener" aria-label="Snapchat"><i class="fa-brands fa-snapchat-ghost"></i></a><a href="https://www.linkedin.com/company/shaks-specialist-cars-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
                     </div>
     </div>
 </header>
@@ -693,7 +694,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="mailto:sales@s-s-c.co.uk"><i class="fa-solid fa-fw fa-envelope me-2" style="color:var(--ph-brass-lt)"></i>sales@s-s-c.co.uk</a>
                     <a href="https://www.google.com/maps/search/?api=1&query=Eehad%20House%2C%20Northgate%2C%20Huddersfield%2C%20HD1%206AP" target="_blank" rel="noopener"><i class="fa-solid fa-fw fa-location-dot me-2" style="color:var(--ph-brass-lt)"></i>Eehad House, Northgate, Huddersfield, HD1 6AP</a>
                 </div>
-                                <div class="social mt-4"><a href="https://www.facebook.com/shaks.specialistcars" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></div>
+                                <div class="social mt-4"><a href="https://www.facebook.com/shaks.specialistcars" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/shakssc/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.snapchat.com/add/ssc-1" target="_blank" rel="noopener" aria-label="Snapchat"><i class="fa-brands fa-snapchat-ghost"></i></a><a href="https://www.linkedin.com/company/shaks-specialist-cars-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
                             </div>
 
             <div class="col-6 col-lg-3">
@@ -711,7 +712,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             <div class="col-6 col-lg-4">
                 <div class="ph-f-title">Opening Hours</div>
-                                <div class="ph-badge-open mb-3"><span class="d"></span>Open now</div>
+                                <div class="ph-badge-open is-closed mb-3"><span class="d"></span>Closed now</div>
                                 <ul class="ph-hours" style="color:rgba(255,255,255,.7)">
                     <li class="row g-3"><div class="col-6 days"><div class="day opacity-75">Monday - Friday</div></div><div class="col-6 times"><div class="time text-end fw-bold">09:00 am - 06:00 pm</div></div></li><li class="row g-3"><div class="col-6 days"><div class="day opacity-75">Saturday</div></div><div class="col-6 times"><div class="time text-end fw-bold">10:00 am - 05:00 pm</div></div></li><li class="row g-3"><div class="col-6 days"><div class="day opacity-75">Sunday</div></div><div class="col-6 times"><div class="time text-end fw-bold">Closed</div></div></li>                </ul>
                 <p class="small mt-3 mb-0" style="color:rgba(255,255,255,.45)">Viewing by appointment is always welcome &mdash; call ahead and we will have the car ready.</p>

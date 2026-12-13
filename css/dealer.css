@@ -162,3 +162,70 @@
 @media (prefers-reduced-motion: reduce) {
     .ph-hero-slide { animation: none; }
 }
+
+/* --- Filters: stronger labels and edges -----------------------------------
+   On a near-black panel the muted grey labels and the 18% borders read as
+   washed out, so the labels go white and the edges step up. */
+#search-wrap .form-label {
+    color: #fff;
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 1;
+}
+#search-wrap .form-select:hover { border-color: rgba(255, 255, 255, .45); }
+#search-wrap .form-select:focus { border-color: var(--ph-brass); box-shadow: 0 0 0 2px rgba(201, 168, 103, .25); }
+#search-wrap .total-count { color: #fff; font-weight: 700; }
+#search-wrap .form-check-label { color: #fff; }
+#search-wrap .form-check-input:not(:checked) { background-color: transparent; border-color: rgba(255, 255, 255, .5); }
+
+/* --- Opening state: green, not yellow ------------------------------------- */
+.ph-open-state,
+.ph-badge-open,
+.ph-dot {
+    background: #25d366 !important;
+    color: #08210f !important;
+    border-color: #25d366 !important;
+}
+.ph-badge-open .d, .ph-dot { background: #08210f !important; border-color: #08210f !important; }
+.ph-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.ph-open-state.is-closed,
+.ph-dot.is-closed {
+    background: #b3261e !important;
+    border-color: #b3261e !important;
+    color: #fff !important;
+}
+
+/* --- WhatsApp CTAs, both of them, in WhatsApp green ----------------------- */
+.btn-whatsapp,
+.vehicle .sl-btns .btn-whatsapp,
+#fixed-btns a[href*="wa.me"] .btn,
+#fixed-btns a[href*="whatsapp"] .btn,
+.ph-chat-btn {
+    background: #25d366 !important;
+    border-color: #25d366 !important;
+    color: #08210f !important;
+    font-weight: 700;
+}
+.btn-whatsapp:hover, .btn-whatsapp:focus,
+.vehicle .sl-btns .btn-whatsapp:hover,
+#fixed-btns a[href*="wa.me"]:hover .btn,
+.ph-chat-btn:hover {
+    background: #1fbf5b !important;
+    border-color: #1fbf5b !important;
+    color: #08210f !important;
+}
+
+/* The Search tile in the fixed rail was btn-primary, which the dark skin had
+   turned into a black square on a black page. */
+#fixed-btns .btn-primary {
+    background: var(--ph-brass) !important;
+    border-color: var(--ph-brass) !important;
+    color: #111114 !important;
+}
+#fixed-btns .btn-secondary {
+    background: #d70910 !important;
+    border-color: #d70910 !important;
+    color: #fff !important;
+}

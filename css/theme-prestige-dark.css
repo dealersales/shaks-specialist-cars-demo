@@ -235,3 +235,57 @@ main a:not(.btn):not(.nav-link):not(.dropdown-item):hover { color: #fff; }
 .table.ph-sell-table { background: transparent; }
 .table.ph-sell-table thead th { background: #1c1c24; color: var(--ph-ink); }
 .text-muted, .text-body-secondary { color: #9d968d !important; }
+
+/* --- Logo ---------------------------------------------------------------
+   The standard logo carries near-black letters, which vanish on this skin.
+   Both files are in the header; only one is shown at a time. */
+.logo-on-dark { display: inline-block; }
+.logo-on-light { display: none; }
+
+/* --- Form text and placeholders ----------------------------------------
+   Placeholder grey is Bootstrap's light-theme colour and disappears here. */
+.form-control, .form-select, textarea, input[type="text"], input[type="email"], input[type="tel"] {
+    background-color: #17171d;
+    border-color: var(--ph-line);
+    color: var(--ph-text);
+}
+.form-control:focus, .form-select:focus, textarea:focus {
+    background-color: #1c1c24;
+    border-color: var(--ph-brass);
+    color: #fff;
+    box-shadow: 0 0 0 2px rgba(201, 168, 103, .22);
+}
+.form-control::placeholder, .form-select::placeholder, textarea::placeholder, .form-floating label {
+    color: rgba(255, 255, 255, .58) !important;
+    opacity: 1;
+}
+.form-label, .ph-sell-form .form-label { color: #fff; }
+.form-text, .form-check-label { color: var(--ph-muted); }
+
+/* --- Solid buttons ------------------------------------------------------
+   btn-primary was the ink colour, so it painted black on a black page. */
+.btn.btn-primary {
+    background: var(--ph-brass);
+    border-color: var(--ph-brass);
+    color: #111114;
+}
+.btn.btn-primary:hover, .btn.btn-primary:focus {
+    background: var(--ph-brass-lt);
+    border-color: var(--ph-brass-lt);
+    color: #111114;
+}
+
+/* --- Reviews: the Google badge ----------------------------------------- */
+.badge-google {
+    background: #17171d !important;
+    color: #fff !important;
+    border: 1px solid var(--ph-line);
+}
+.badge-google i, .badge-google .fa-google { color: #4285f4; }
+
+/* --- Testimonial and review cards -------------------------------------- */
+.ph-quote, .ph-review, .ph-review-card {
+    background: #15151c;
+    border-color: var(--ph-line);
+    color: var(--ph-text);
+}
