@@ -304,9 +304,26 @@
 }
 /* The dark theme paints every footer link rgba(255,255,255,.82) and its
    stylesheet loads after this one, so the disc has to restate its own colours
-   at matching specificity — otherwise the glyph is white on white. */
+   at matching specificity — otherwise the glyph is white on white.
+
+   The display is restated with an #footer prefix for the same class of
+   problem: critical.css carries
+       @media (max-width: 991.98px) { #footer a { display: inline-block } }
+   with an ID in the selector, so below 992px every social link lost its
+   inline-flex and the glyph fell to the top-left of the disc. That is why the
+   row looked right on a desktop and wrong on a phone. */
+#footer .social a,
 .ph-footer .social a,
-footer .social a { background: #fff; border-color: #fff; color: #111114; }
+footer .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-color: #fff;
+    color: #111114;
+}
+#footer .social a:hover,
+#footer .social a:focus,
 .ph-footer .social a:hover,
 .ph-footer .social a:focus,
 footer .social a:hover,
