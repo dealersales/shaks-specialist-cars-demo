@@ -181,17 +181,37 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     z-index: 0;
 }
 
-#hv2 .hv-hero-slide {
+/* One still behind the film: what a visitor sees while Vimeo loads, and what
+   stays if the embed is blocked. Fades out once the film is actually playing. */
+#hv2 .hv-hero-poster {
     position: absolute;
     inset: 0;
+    z-index: 0;
     background-size: cover;
     background-position: 50% 55%;
-    opacity: 0;
-    animation: hv-fade 28s linear infinite;
-    transform: scale(1.02);
+    transition: opacity .9s ease;
 }
 
-#hv2 .hv-hero-slide.is-first { animation-name: hv-fade-first; }
+#hv2 .hv-hero-media.has-video .hv-hero-poster { opacity: 0; }
+
+/* The dealer's showroom film. Vimeo's background player fills the frame in
+   cover mode, so the iframe is simply the hero at 100%. It sits above the
+   still and below the scrim, and never takes a click. */
+#hv2 .hv-hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#hv2 .hv-hero-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
 
 /* Scrim: vertical for the type, horizontal for the right-hand weight of most
    car photography. Both are decoration - neither may eat a click. */
@@ -204,21 +224,6 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     background:
         linear-gradient(180deg, rgba(6, 6, 8, .68) 0%, rgba(6, 6, 8, .22) 34%, rgba(6, 6, 8, .55) 76%, rgba(10, 10, 11, .96) 100%),
         linear-gradient(90deg, rgba(6, 6, 8, .84) 0%, rgba(6, 6, 8, .46) 44%, rgba(6, 6, 8, 0) 76%);
-}
-
-@keyframes hv-fade {
-    0%   { opacity: 0; }
-    4%   { opacity: 1; }
-    25%  { opacity: 1; }
-    32%  { opacity: 0; }
-    100% { opacity: 0; }
-}
-
-@keyframes hv-fade-first {
-    0%   { opacity: 1; }
-    25%  { opacity: 1; }
-    32%  { opacity: 0; }
-    100% { opacity: 0; }
 }
 
 #hv2 .hv-hero-body {
@@ -340,11 +345,14 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 /* ── Marquee ─────────────────────────────────────────────────────────────── */
 
 #hv2 .hv-marquee {
-    border-top: 1px solid var(--hv-hair);
-    border-bottom: 1px solid var(--hv-hair);
-    background: var(--hv-black-2);
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+    background: #0f0f13;
     overflow: hidden;
-    padding: 1.05rem 0;
+    padding: 1.2rem 0;
+    /* fade the two ends so the run of names looks endless */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
 #hv2 .hv-marquee-track {
@@ -355,18 +363,19 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 }
 
 #hv2 .hv-marquee-track span {
-    font-size: .78rem;
+    font-size: .82rem;
     font-weight: 700;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, .42);
+    color: #ffffff;
     white-space: nowrap;
 }
 
 #hv2 .hv-marquee-track span::after {
     content: "·";
     margin-left: 3rem;
-    color: var(--hv-red);
+    color: #ff3b3f;
+    font-size: 1.15em;
 }
 
 @keyframes hv-marquee {
@@ -607,17 +616,18 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 
 #hv2 .hv-split {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 1.05fr 1fr;
     gap: clamp(1.5rem, 4vw, 4.5rem);
     align-items: center;
 }
 
 #hv2 .hv-split-media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 11;
     overflow: hidden;
     background: #000;
-    max-height: 40rem;
 }
+
+#hv2 .hv-split-media img { object-position: 50% 50%; }
 
 #hv2 .hv-split-media img { transition: transform 1s ease; }
 #hv2 .hv-split:hover .hv-split-media img { transform: scale(1.03); }
@@ -664,9 +674,22 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     background: var(--hv-red);
     color: #fff;
     padding: var(--hv-sec) var(--hv-pad);
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
 }
 
 #hv2 .hv-band-inner { max-width: 62rem; }
+
+#hv2 .hv-band-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #7d0509;
+}
+
+#hv2 .hv-band-media img { transition: transform 1s ease; }
+#hv2 .hv-band:hover .hv-band-media img { transform: scale(1.03); }
 
 #hv2 .hv-band .hv-kicker--light { color: rgba(255, 255, 255, .82); }
 
@@ -745,6 +768,8 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     #hv2 .hv-split { grid-template-columns: 1fr; }
     #hv2 .hv-split-media { aspect-ratio: 16 / 10; max-height: none; }
     #hv2 .hv-visit { grid-template-columns: 1fr; }
+    #hv2 .hv-band { grid-template-columns: 1fr; }
+    #hv2 .hv-band-media { aspect-ratio: 16 / 10; }
     #hv2 .hv-visit-col--hours { border-left: 0; padding-left: 0; border-top: 1px solid var(--hv-hair); padding-top: 2rem; }
     #hv2 .hv-hero-foot { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
     #hv2 .hv-scroll { display: none; }
@@ -760,8 +785,7 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 
 /* Anyone who has asked their machine to calm down gets a still hero. */
 @media (prefers-reduced-motion: reduce) {
-    #hv2 .hv-hero-slide { animation: none; }
-    #hv2 .hv-hero-slide.is-first { opacity: 1; }
+    #hv2 .hv-hero-video { display: none; }
     #hv2 .hv-marquee-track { animation: none; }
     #hv2 .hv-scroll-line::after { animation: none; transform: translateX(0); }
     #hv2 .hv-lead-media img,

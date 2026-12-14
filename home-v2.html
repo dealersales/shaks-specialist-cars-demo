@@ -39,7 +39,7 @@
     <link href="css/dealer.css?v=1797234175" rel="stylesheet">
     <!-- Dark skin: re-declares the palette. Remove this line to go back to light. -->
     <link href="css/theme-prestige-dark.css?v=1797170486" rel="stylesheet">
-            <link href="css/home-v2.css?v=1797245214" rel="stylesheet">
+            <link href="css/home-v2.css?v=1797245941" rel="stylesheet">
         <!-- Font Awesome (core + solid + brands only) -->
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" onload="this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" onload="this.rel='stylesheet'">
@@ -256,15 +256,14 @@
     <!-- ── Hero ───────────────────────────────────────────────────────── -->
     <section class="hv-hero">
         <div class="hv-hero-media" aria-hidden="true">
-                        <div class="hv-hero-slide is-first"
-                 style="background-image:url('assets/img/hero/webp/hero-1-1920.webp');animation-delay:0s"></div>
-                        <div class="hv-hero-slide"
-                 style="background-image:url('assets/img/hero/webp/hero-2-1920.webp');animation-delay:0s"></div>
-                        <div class="hv-hero-slide"
-                 style="background-image:url('assets/img/hero/webp/hero-8-1920.webp');animation-delay:7s"></div>
-                        <div class="hv-hero-slide"
-                 style="background-image:url('assets/img/hero/webp/hero-11-1920.webp');animation-delay:14s"></div>
-                    </div>
+                        <div class="hv-hero-video">
+                <iframe src="https://player.vimeo.com/video/1086003709?h=1515636504&background=1&autoplay=1&muted=1&loop=1"
+                        title="Shaks Specialist Cars showroom film"
+                        frameborder="0" tabindex="-1" loading="eager"
+                        allow="autoplay; fullscreen"></iframe>
+            </div>
+            <div class="hv-hero-poster" style="background-image:url('assets/img/hero/webp/hero-1-1920.webp')"></div>
+        </div>
 
         <div class="hv-hero-body">
             <p class="hv-kicker hv-kicker--light">Shaks Specialist Cars &middot; Huddersfield</p>
@@ -289,6 +288,25 @@
             <a class="hv-scroll" href="#hv-collection"><span>Scroll</span><span class="hv-scroll-line"></span></a>
         </div>
     </section>
+
+    <script>
+    /* Fade the still out once the film is genuinely playing - Vimeo posts a
+       'play' event on the player's message channel. If the embed is blocked,
+       slow or quiet, nothing fires and the photograph simply stays. */
+    (function () {
+        var f = document.querySelector('#hv2 .hv-hero-video iframe');
+        var m = document.querySelector('#hv2 .hv-hero-media');
+        if (!f || !m) return;
+        window.addEventListener('message', function (e) {
+            if (e.origin !== 'https://player.vimeo.com') return;
+            var d = e.data || {};
+            if (d.event === 'ready' && f.contentWindow) {
+                f.contentWindow.postMessage({ method: 'addEventListener', value: 'play' }, '*');
+            }
+            if (d.event === 'play') m.classList.add('has-video');
+        });
+    })();
+    </script>
 
     <!-- ── Marquee: the makes actually on the forecourt ─────────────────── -->
         <div class="hv-marquee" aria-hidden="true">
@@ -499,6 +517,10 @@
                 <a class="hv-btn hv-btn--white" href="sell-your-car.html">Value my car</a>
                 <a class="hv-btn hv-btn--ghost" href="part-exchange.html">Part exchange</a>
             </div>
+        </div>
+        <div class="hv-band-media">
+            <img src="assets/img/hero/webp/hero-2-1280.webp" width="1280" height="720" loading="lazy"
+                 alt="A car in front of the Shaks Specialist Cars showroom in Huddersfield">
         </div>
     </section>
 
