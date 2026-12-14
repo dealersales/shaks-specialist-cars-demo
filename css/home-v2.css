@@ -701,13 +701,19 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     z-index: 1;
     pointer-events: none;
     background:
-        linear-gradient(90deg, rgba(140, 6, 10, .95) 0%, rgba(160, 7, 12, .86) 46%, rgba(150, 6, 11, .52) 100%),
-        linear-gradient(180deg, rgba(90, 4, 7, .35) 0%, rgba(90, 4, 7, 0) 40%, rgba(90, 4, 7, .45) 100%);
+        /* red strongest behind the copy and gone by the car: the photo has to read */
+        linear-gradient(90deg, rgba(128, 5, 9, .92) 0%, rgba(138, 6, 10, .82) 44%, rgba(150, 6, 11, .42) 62%, rgba(150, 6, 11, .12) 80%, rgba(150, 6, 11, .04) 100%),
+        linear-gradient(180deg, rgba(70, 3, 5, .30) 0%, rgba(70, 3, 5, 0) 42%, rgba(70, 3, 5, .34) 100%);
 }
 
 #hv2 .hv-band-inner { position: relative; z-index: 2; max-width: 62rem; }
 
 #hv2 .hv-band .hv-kicker--light { color: rgba(255, 255, 255, .82); }
+
+#hv2 .hv-band-inner .hv-kicker,
+#hv2 .hv-band h2 {
+    text-shadow: 0 1px 24px rgba(50, 0, 2, .55), 0 1px 3px rgba(50, 0, 2, .45);
+}
 
 #hv2 .hv-band h2 {
     margin: 1rem 0 0;
