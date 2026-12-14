@@ -225,7 +225,9 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     position: relative;
     z-index: 3;
     align-self: center;
+    width: 100%;
     max-width: min(60rem, 92%);
+    min-width: 0;
 }
 
 #hv2 .hv-hero-title {
@@ -732,6 +734,12 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 }
 
 @media (max-width: 991.98px) {
+    /* align-items:flex-start on the foot leaves the stats at max-content width,
+       which widens the hero's grid column past the viewport and clips the copy. */
+    #hv2 .hv-hero-foot { align-items: stretch; }
+    #hv2 .hv-stats { width: 100%; }
+    #hv2 .hv-stats > div { flex: 1 1 calc(50% - 1.1rem); min-width: 0; }
+    #hv2 .hv-stats dd { overflow-wrap: anywhere; }
     #hv2 .hv-lead { grid-template-columns: 1fr; }
     #hv2 .hv-lead-body { border-left: 0; border-top: 1px solid var(--hv-hair); }
     #hv2 .hv-split { grid-template-columns: 1fr; }
