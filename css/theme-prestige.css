@@ -691,7 +691,7 @@ p a, .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .ph-footer .ph-legal { border-top: 1px solid var(--ph-line-dark); font-size: .78rem; line-height: 1.7; color: rgba(255, 255, 255, .48); }
 .ph-footer .ph-legal a { color: rgba(255, 255, 255, .62); }
 .ph-footer .ph-bar-bottom { border-top: 1px solid var(--ph-line-dark); font-size: .78rem; }
-.ph-footer .social .btn { border: 1px solid rgba(255, 255, 255, .22); color: #fff; padding: .55rem .7rem; }
+.ph-footer .social .btn { border: 1px solid #fff; background: #fff; color: #111114; padding: 0; }
 .ph-footer .social .btn:hover { background: var(--ph-brass); border-color: var(--ph-brass); color: #fff; }
 #footer-makes { border-color: var(--ph-line-dark) !important; }
 #footer-makes a { color: rgba(255, 255, 255, .7); }

@@ -257,7 +257,19 @@
 
 /* --- Social icons -------------------------------------------------------
    The links carry no styling of their own, so they were running together in
-   one grey line. Each one is now a spaced circle. */
+   one grey line. Each one is now a white disc with a black glyph.
+
+   Two things decide whether the glyph looks centred, and only the first was
+   handled before:
+   1. the box the glyph sits in, which is now a fixed 1em square;
+   2. the glyph's own advance width, which varies a lot across the brand set
+      (facebook-f 0.63em, instagram 0.88em, youtube 1.13em). Centring the
+      inline <i> centres its advance box, which leaves the wide icons looking
+      like they fill the disc and the narrow ones like they are floating off
+      to one side. Centring the glyph inside a fixed box puts every icon on
+      the same optical axis.
+   Do not put padding on these links: anything wider than the 38px disc pushes
+   the flex content off centre and glues the glyph to one edge. */
 .social { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
 .social a {
     display: inline-flex;
@@ -265,17 +277,30 @@
     justify-content: center;
     width: 38px;
     height: 38px;
-    border: 1px solid rgba(255, 255, 255, .28);
+    padding: 0;
+    border: 1px solid #fff;
     border-radius: 50%;
-    color: #fff;
+    background: #fff;
+    color: #111114;
     font-size: .95rem;
     line-height: 1;
     transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
+.social a > i,
+.social a > svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    color: inherit;
+    fill: currentColor;
+}
 .social a:hover, .social a:focus {
-    background: #fff;
-    border-color: #fff;
-    color: #111114;
+    background: var(--ph-brass, #d21a1a);
+    border-color: var(--ph-brass, #d21a1a);
+    color: #fff;
 }
 
 /* Search button: white on hover, black label. */
