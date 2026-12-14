@@ -165,7 +165,9 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 
 #hv2 .hv-hero {
     position: relative;
-    min-height: min(100svh, 980px);
+    /* The template's header is fixed and carries its own 149px spacer above
+       the page, so the hero only gets the rest of the viewport. */
+    min-height: calc(100svh - 149px);
     display: grid;
     grid-template-rows: 1fr auto;
     padding: clamp(5.5rem, 11vh, 8.5rem) var(--hv-pad) clamp(1.5rem, 3.5vh, 2.5rem);
@@ -742,7 +744,7 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 
 @media (max-width: 575.98px) {
     #hv2 .hv-grid { grid-template-columns: 1fr; }
-    #hv2 .hv-hero { min-height: 92svh; }
+    #hv2 .hv-hero { min-height: calc(100svh - 126px); }
     #hv2 .hv-hero-actions .hv-btn { width: 100%; }
     #hv2 .hv-stats { gap: 1.2rem 1.8rem; }
     #hv2 .hv-stats .hv-stats-addr { max-width: 100%; }
