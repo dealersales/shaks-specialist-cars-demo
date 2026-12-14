@@ -34,12 +34,12 @@
     <!-- Custom Styles -->
     <link href="css/style.css?v=1793957662" rel="stylesheet">
     <!-- Prestige theme skin (loaded last so it wins) -->
-    <link href="css/theme-prestige.css?v=1797233103" rel="stylesheet">
+    <link href="css/theme-prestige.css?v=1797233070" rel="stylesheet">
     <!-- Dealer skin: SSC accent red over the theme's ink/paper base -->
     <link href="css/dealer.css?v=1797234175" rel="stylesheet">
     <!-- Dark skin: re-declares the palette. Remove this line to go back to light. -->
     <link href="css/theme-prestige-dark.css?v=1797170486" rel="stylesheet">
-    <!-- Font Awesome (core + solid + brands only) -->
+            <!-- Font Awesome (core + solid + brands only) -->
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" onload="this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" onload="this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" onload="this.rel='stylesheet'">
@@ -118,7 +118,7 @@
             <div class="d-flex align-items-center">
                 <a href="https://www.google.com/maps/search/?api=1&query=Eehad%20House%2C%20Northgate%2C%20Huddersfield%2C%20HD1%206AP" target="_blank" rel="noopener"><i class="fa-solid fa-fw fa-location-dot me-2"></i>Huddersfield, West Yorkshire</a>
                 <span class="ph-sep"></span>
-                <span><span class="ph-dot is-closed"></span>Closed now &middot; Closed today</span>
+                <span><span class="ph-dot"></span>Open now &middot; 09:00 am - 06:00 pm</span>
             </div>
             <div class="d-flex align-items-center">
                 <a href="sell-your-car.html">Sell your car</a>
@@ -191,7 +191,7 @@
             <a class="btn btn-secondary w-100 mb-2" href="stock.html">View Stock</a>
             <a class="btn btn-outline-secondary w-100 mb-4" href="tel:+441484480777"><i class="fa-solid fa-fw fa-phone me-2"></i>01484 480777</a>
             <div class="small" style="color:var(--ph-muted)">Eehad House, Northgate, Huddersfield, HD1 6AP</div>
-            <div class="small" style="color:var(--ph-muted)">Closed today</div>
+            <div class="small" style="color:var(--ph-muted)">09:00 am - 06:00 pm</div>
                         <div class="social mt-3"><a href="https://www.facebook.com/shaks.specialistcars" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/shakssc/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.snapchat.com/place/shaks-specialist-cars-ltd-(ssc)/812a2610-30e3-11ea-9c60-c72df60dabcd" target="_blank" rel="noopener" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a><a href="https://www.linkedin.com/company/shaks-specialist-cars-ltd" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://www.youtube.com/channel/UCsNMQx47nNFBYxb4z5H__lA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div>
                     </div>
     </div>
@@ -662,7 +662,7 @@
                         <a href="mailto:sales@s-s-c.co.uk" class="text-decoration-none" style="color:var(--ph-text)"><i class="fa-solid fa-fw fa-envelope me-2" style="color:var(--ph-brass)"></i>sales@s-s-c.co.uk</a>
                     </div>
                     <ul class="ph-hours">
-                                                <li>
+                                                <li class="is-today">
                             <span>Monday</span>
                             <span>09:00 am – 06:00 pm</span>
                         </li>
@@ -686,7 +686,7 @@
                             <span>Saturday</span>
                             <span>10:00 am – 05:00 pm</span>
                         </li>
-                                                <li class="is-today">
+                                                <li>
                             <span>Sunday</span>
                             <span>Closed</span>
                         </li>
@@ -795,7 +795,7 @@
 
             <div class="col-6 col-lg-4">
                 <div class="ph-f-title">Opening Hours</div>
-                                <div class="ph-badge-open is-closed mb-3"><span class="d"></span>Closed now</div>
+                                <div class="ph-badge-open mb-3"><span class="d"></span>Open now</div>
                                 <ul class="ph-hours" style="color:rgba(255,255,255,.7)">
                     <li class="row g-3"><div class="col-6 days"><div class="day opacity-75">Monday - Friday</div></div><div class="col-6 times"><div class="time text-end fw-bold">09:00 am - 06:00 pm</div></div></li><li class="row g-3"><div class="col-6 days"><div class="day opacity-75">Saturday</div></div><div class="col-6 times"><div class="time text-end fw-bold">10:00 am - 05:00 pm</div></div></li><li class="row g-3"><div class="col-6 days"><div class="day opacity-75">Sunday</div></div><div class="col-6 times"><div class="time text-end fw-bold">Closed</div></div></li>                </ul>
                 <p class="small mt-3 mb-0" style="color:rgba(255,255,255,.45)">Viewing by appointment is always welcome &mdash; call ahead and we will have the car ready.</p>
@@ -986,6 +986,6 @@
 
 <script src="js/site.js?v=1796987403"></script>
 
-<style>@media (max-width:991.98px){#dsc-demo-badge{bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important;z-index:1040 !important}}</style><div id="dsc-demo-badge" style="position:fixed;left:14px;bottom:14px;z-index:99999;pointer-events:none;background:rgba(17,17,20,.92);color:#faf8f4;border:1px solid #d70910;border-radius:2px;font:600 10.5px/1.5 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;box-shadow:0 4px 18px rgba(0,0,0,.3)"><span style="color:#e63339">Preview</span> &middot; not live &middot; Digital Sales Consultants</div>
+<style>@media (max-width:991.98px){#dsc-demo-badge{bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important;z-index:1040 !important}}</style><div id="dsc-demo-badge" style="position:fixed;left:14px;bottom:14px;z-index:99999;pointer-events:none;background:rgba(17,17,20,.92);color:#faf8f4;border:1px solid #d70910;border-radius:2px;font:600 10.5px/1.5 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;box-shadow:0 4px 18px rgba(0,0,0,.3)"><span style="color:#e63339">Preview</span> &middot; not live &middot; Digital Sales Consultants &middot; <span style="color:#8a8a92">Design</span> <a href="index.html" style="pointer-events:auto;color:#ffffff;text-decoration:underline">A Classic</a> <a href="home-v2.html" style="pointer-events:auto;color:#ff6b70;text-decoration:none">B Cinematic</a></div>
 </body>
 </html>

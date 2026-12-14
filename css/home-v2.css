@@ -1,0 +1,767 @@
+/* ==========================================================================
+   Homepage option 2 — "cinematic"
+   --------------------------------------------------------------------------
+   Art direction lifted from the industrial-design school of supercar sites:
+   near-black canvas, white display type at a modest weight, wide-tracked
+   uppercase labels, hairline rules, and the dealer's red used once per band
+   rather than everywhere. No rounded corners, no drop shadows, no gradients
+   except the hero scrim.
+
+   Tokens live on #hv2 so nothing here can leak into the rest of the site.
+   ========================================================================== */
+
+#hv2 {
+    --hv-black: #0a0a0b;
+    --hv-black-2: #101013;
+    --hv-black-3: #16161a;
+    --hv-ink: #ffffff;
+    --hv-body: #a6a6a6;
+    --hv-muted: #6f6f73;
+    --hv-red: #d70910;
+    --hv-red-ink: #ffffff;
+    --hv-hair: rgba(255, 255, 255, .12);
+    --hv-hair-soft: rgba(255, 255, 255, .07);
+    --hv-pad: clamp(1.25rem, 4vw, 4.5rem);
+    --hv-sec: clamp(4.5rem, 9vw, 9rem);
+
+    background: var(--hv-black);
+    color: var(--hv-body);
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+/* The template paints <body> white; keep the page edges black either way. */
+body.Home:has(#hv2) { background: #0a0a0b; }
+
+#hv2 *,
+#hv2 *::before,
+#hv2 *::after { box-sizing: border-box; }
+
+#hv2 h1, #hv2 h2, #hv2 h3, #hv2 p, #hv2 dl, #hv2 dd, #hv2 dt, #hv2 ol, #hv2 ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#hv2 a { text-decoration: none; }
+
+/* The theme sets every heading in Playfair; this option is sans throughout. */
+#hv2 h1, #hv2 h2, #hv2 h3, #hv2 h4, #hv2 h5 {
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#hv2 img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Shared type ─────────────────────────────────────────────────────────── */
+
+#hv2 .hv-kicker {
+    font-size: .69rem;
+    font-weight: 700;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--hv-muted);
+}
+
+#hv2 .hv-kicker--light { color: rgba(255, 255, 255, .72); }
+#hv2 .hv-kicker--red { color: #ff5a5f; }
+
+#hv2 .hv-sec-title {
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.028em;
+    color: var(--hv-ink);
+    margin-top: .7rem;
+}
+
+#hv2 .hv-sec-title--sm { font-size: clamp(1.75rem, 3.4vw, 2.9rem); }
+
+#hv2 .hv-link {
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--hv-ink);
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--hv-hair);
+    transition: border-color .25s ease, color .25s ease;
+}
+
+#hv2 .hv-link:hover,
+#hv2 .hv-link:focus-visible { color: #ff5a5f; border-bottom-color: var(--hv-red); }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 2rem;
+    font-size: .77rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    border-radius: 0;
+    transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+}
+
+#hv2 .hv-btn--red {
+    background: var(--hv-red);
+    color: var(--hv-red-ink);
+    border-color: var(--hv-red);
+}
+
+#hv2 .hv-btn--red:hover,
+#hv2 .hv-btn--red:focus-visible {
+    background: #fff;
+    color: var(--hv-red);
+    border-color: #fff;
+}
+
+#hv2 .hv-btn--ghost {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, .55);
+}
+
+#hv2 .hv-btn--ghost:hover,
+#hv2 .hv-btn--ghost:focus-visible {
+    background: #fff;
+    color: #0a0a0b;
+    border-color: #fff;
+}
+
+#hv2 .hv-btn--white {
+    background: #fff;
+    color: #0a0a0b;
+    border-color: #fff;
+}
+
+#hv2 .hv-btn--white:hover,
+#hv2 .hv-btn--white:focus-visible {
+    background: #0a0a0b;
+    color: #fff;
+    border-color: #0a0a0b;
+}
+
+#hv2 .hv-btn--ghost-dark {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, .35);
+}
+
+#hv2 .hv-btn--ghost-dark:hover,
+#hv2 .hv-btn--ghost-dark:focus-visible {
+    background: #fff;
+    color: #0a0a0b;
+    border-color: #fff;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-hero {
+    position: relative;
+    min-height: min(100svh, 980px);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: clamp(5.5rem, 11vh, 8.5rem) var(--hv-pad) clamp(1.5rem, 3.5vh, 2.5rem);
+    overflow: hidden;
+    background: #000;
+}
+
+#hv2 .hv-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#hv2 .hv-hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: 50% 55%;
+    opacity: 0;
+    animation: hv-fade 28s linear infinite;
+    transform: scale(1.02);
+}
+
+#hv2 .hv-hero-slide.is-first { animation-name: hv-fade-first; }
+
+/* Scrim: vertical for the type, horizontal for the right-hand weight of most
+   car photography. Both are decoration - neither may eat a click. */
+#hv2 .hv-hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(6, 6, 8, .68) 0%, rgba(6, 6, 8, .22) 34%, rgba(6, 6, 8, .55) 76%, rgba(10, 10, 11, .96) 100%),
+        linear-gradient(90deg, rgba(6, 6, 8, .84) 0%, rgba(6, 6, 8, .46) 44%, rgba(6, 6, 8, 0) 76%);
+}
+
+@keyframes hv-fade {
+    0%   { opacity: 0; }
+    4%   { opacity: 1; }
+    25%  { opacity: 1; }
+    32%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes hv-fade-first {
+    0%   { opacity: 1; }
+    25%  { opacity: 1; }
+    32%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+#hv2 .hv-hero-body {
+    position: relative;
+    z-index: 3;
+    align-self: center;
+    max-width: min(60rem, 92%);
+}
+
+#hv2 .hv-hero-title {
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: .8rem 0 0;
+    font-size: clamp(2.6rem, 7.4vw, 6.1rem);
+    font-weight: 500;
+    line-height: .95;
+    letter-spacing: -.035em;
+    color: #fff;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
+}
+
+#hv2 .hv-hero-title span { color: rgba(255, 255, 255, .62); }
+
+#hv2 .hv-hero-sub {
+    margin-top: 1.35rem;
+    max-width: 34rem;
+    font-size: clamp(.95rem, 1.35vw, 1.12rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, .8);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+}
+
+#hv2 .hv-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+    margin-top: 2.1rem;
+}
+
+#hv2 .hv-hero-foot {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+#hv2 .hv-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+#hv2 .hv-stats dt {
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .55);
+    margin-bottom: .45rem;
+}
+
+#hv2 .hv-stats dd {
+    font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: -.01em;
+}
+
+#hv2 .hv-stats .hv-stats-addr {
+    font-size: .82rem;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .78);
+    max-width: 15rem;
+    line-height: 1.45;
+}
+
+#hv2 .hv-scroll {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .6);
+    white-space: nowrap;
+}
+
+#hv2 .hv-scroll-line {
+    display: block;
+    width: 76px;
+    height: 1px;
+    background: rgba(255, 255, 255, .28);
+    position: relative;
+    overflow: hidden;
+}
+
+#hv2 .hv-scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--hv-red);
+    transform: translateX(-100%);
+    animation: hv-sweep 2.6s ease-in-out infinite;
+}
+
+@keyframes hv-sweep {
+    0%   { transform: translateX(-100%); }
+    55%  { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+}
+
+/* ── Marquee ─────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-marquee {
+    border-top: 1px solid var(--hv-hair);
+    border-bottom: 1px solid var(--hv-hair);
+    background: var(--hv-black-2);
+    overflow: hidden;
+    padding: 1.05rem 0;
+}
+
+#hv2 .hv-marquee-track {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    animation: hv-marquee 46s linear infinite;
+}
+
+#hv2 .hv-marquee-track span {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .42);
+    white-space: nowrap;
+}
+
+#hv2 .hv-marquee-track span::after {
+    content: "·";
+    margin-left: 3rem;
+    color: var(--hv-red);
+}
+
+@keyframes hv-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-sec {
+    padding: var(--hv-sec) var(--hv-pad);
+}
+
+#hv2 .hv-sec-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+    margin-bottom: clamp(2.2rem, 4vw, 3.6rem);
+    max-width: 60rem;
+}
+
+#hv2 .hv-sec-head .hv-link { align-self: flex-start; }
+
+#hv2 .hv-sec-head--row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: none;
+}
+
+/* ── The lead car ────────────────────────────────────────────────────────── */
+
+#hv2 .hv-lead {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    align-items: stretch;
+    border: 1px solid var(--hv-hair);
+    background: var(--hv-black-2);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    transition: border-color .3s ease;
+}
+
+#hv2 .hv-lead:hover { border-color: rgba(215, 9, 16, .6); }
+
+#hv2 .hv-lead-media {
+    position: relative;
+    min-height: clamp(16rem, 38vw, 30rem);
+    overflow: hidden;
+    background: #000;
+}
+
+#hv2 .hv-lead-media img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+#hv2 .hv-lead:hover .hv-lead-media img { transform: scale(1.04); }
+
+#hv2 .hv-lead-body {
+    padding: clamp(1.5rem, 3vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .85rem;
+    border-left: 1px solid var(--hv-hair);
+}
+
+#hv2 .hv-lead-title {
+    font-size: clamp(1.6rem, 2.9vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+
+#hv2 .hv-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.1rem;
+    font-size: .74rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--hv-muted);
+}
+
+#hv2 .hv-specs li { position: relative; }
+
+#hv2 .hv-specs li + li::before {
+    content: "";
+    position: absolute;
+    left: -.6rem;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    background: var(--hv-muted);
+    transform: translateY(-50%);
+}
+
+#hv2 .hv-lead-price {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: -.01em;
+    margin-top: .3rem;
+}
+
+#hv2 .hv-lead-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: .6rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #ff5a5f;
+}
+
+/* ── The grid ────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+#hv2 .hv-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hv-hair-soft);
+    background: var(--hv-black-2);
+    transition: border-color .3s ease, background-color .3s ease;
+}
+
+#hv2 .hv-card:hover,
+#hv2 .hv-card:focus-visible {
+    border-color: rgba(215, 9, 16, .65);
+    background: var(--hv-black-3);
+}
+
+#hv2 .hv-card-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #000;
+}
+
+#hv2 .hv-card-media img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+#hv2 .hv-card:hover .hv-card-media img { transform: scale(1.05); }
+
+#hv2 .hv-card-num {
+    position: absolute;
+    top: .85rem;
+    left: .9rem;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: rgba(255, 255, 255, .75);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
+}
+
+#hv2 .hv-card-body {
+    padding: 1.15rem 1.2rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+#hv2 .hv-card-body h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.005em;
+    color: #fff;
+}
+
+#hv2 .hv-card-meta {
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--hv-muted);
+}
+
+#hv2 .hv-card-price {
+    margin-top: .35rem;
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* ── Horizontal rail ─────────────────────────────────────────────────────── */
+
+#hv2 .hv-rail-sec { background: var(--hv-black-2); }
+
+#hv2 .hv-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(15rem, 22rem);
+    gap: clamp(.9rem, 1.6vw, 1.35rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: .85rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+
+#hv2 .hv-rail::-webkit-scrollbar { height: 4px; }
+#hv2 .hv-rail::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); }
+
+#hv2 .hv-rail-card {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+}
+
+#hv2 .hv-rail-media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #000;
+}
+
+#hv2 .hv-rail-media img { transition: transform .8s ease; }
+#hv2 .hv-rail-card:hover .hv-rail-media img { transform: scale(1.05); }
+
+#hv2 .hv-rail-card h3 {
+    font-size: .95rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+}
+
+#hv2 .hv-rail-card p {
+    font-size: .92rem;
+    color: var(--hv-body);
+}
+
+/* ── Split: why buy here ─────────────────────────────────────────────────── */
+
+#hv2 .hv-split {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(1.5rem, 4vw, 4.5rem);
+    align-items: center;
+}
+
+#hv2 .hv-split-media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #000;
+    max-height: 40rem;
+}
+
+#hv2 .hv-split-media img { transition: transform 1s ease; }
+#hv2 .hv-split:hover .hv-split-media img { transform: scale(1.03); }
+
+#hv2 .hv-split-body { max-width: 34rem; }
+
+#hv2 .hv-list {
+    margin: 2.2rem 0 2.4rem;
+    border-top: 1px solid var(--hv-hair);
+}
+
+#hv2 .hv-list li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--hv-hair);
+}
+
+#hv2 .hv-list-num {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    color: #ff5a5f;
+    padding-top: .2rem;
+}
+
+#hv2 .hv-list h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: .3rem;
+}
+
+#hv2 .hv-list p {
+    font-size: .9rem;
+    line-height: 1.6;
+    color: var(--hv-body);
+}
+
+/* ── Red band ────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-band {
+    background: var(--hv-red);
+    color: #fff;
+    padding: var(--hv-sec) var(--hv-pad);
+}
+
+#hv2 .hv-band-inner { max-width: 62rem; }
+
+#hv2 .hv-band .hv-kicker--light { color: rgba(255, 255, 255, .82); }
+
+#hv2 .hv-band h2 {
+    margin: 1rem 0 0;
+    font-size: clamp(2.1rem, 5.6vw, 4.6rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: #fff;
+}
+
+#hv2 .hv-band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+    margin-top: 2.2rem;
+}
+
+/* ── Visit ───────────────────────────────────────────────────────────────── */
+
+#hv2 .hv-visit {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    border-top: 1px solid var(--hv-hair);
+}
+
+#hv2 .hv-visit-addr {
+    margin: 1.4rem 0 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .8);
+    max-width: 22rem;
+}
+
+#hv2 .hv-visit-col--hours { border-left: 1px solid var(--hv-hair); padding-left: clamp(1.5rem, 4vw, 3.5rem); }
+
+#hv2 .hv-visit-col--hours > .row {
+    margin-top: 0;
+    padding: .62rem 0;
+    border-bottom: 1px solid var(--hv-hair-soft);
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .82);
+}
+
+#hv2 .hv-visit-col--hours > .row:first-of-type { margin-top: 1.4rem; }
+#hv2 .hv-visit-col--hours .day { font-weight: 400; }
+#hv2 .hv-visit-col--hours .time { color: #fff; font-weight: 600; }
+
+#hv2 .hv-visit-tel {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+#hv2 .hv-visit-tel a { color: #fff; }
+#hv2 .hv-visit-tel a:hover { color: #ff5a5f; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1199.98px) {
+    #hv2 .hv-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 991.98px) {
+    #hv2 .hv-lead { grid-template-columns: 1fr; }
+    #hv2 .hv-lead-body { border-left: 0; border-top: 1px solid var(--hv-hair); }
+    #hv2 .hv-split { grid-template-columns: 1fr; }
+    #hv2 .hv-split-media { aspect-ratio: 16 / 10; max-height: none; }
+    #hv2 .hv-visit { grid-template-columns: 1fr; }
+    #hv2 .hv-visit-col--hours { border-left: 0; padding-left: 0; border-top: 1px solid var(--hv-hair); padding-top: 2rem; }
+    #hv2 .hv-hero-foot { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    #hv2 .hv-scroll { display: none; }
+}
+
+@media (max-width: 575.98px) {
+    #hv2 .hv-grid { grid-template-columns: 1fr; }
+    #hv2 .hv-hero { min-height: 92svh; }
+    #hv2 .hv-hero-actions .hv-btn { width: 100%; }
+    #hv2 .hv-stats { gap: 1.2rem 1.8rem; }
+    #hv2 .hv-stats .hv-stats-addr { max-width: 100%; }
+}
+
+/* Anyone who has asked their machine to calm down gets a still hero. */
+@media (prefers-reduced-motion: reduce) {
+    #hv2 .hv-hero-slide { animation: none; }
+    #hv2 .hv-hero-slide.is-first { opacity: 1; }
+    #hv2 .hv-marquee-track { animation: none; }
+    #hv2 .hv-scroll-line::after { animation: none; transform: translateX(0); }
+    #hv2 .hv-lead-media img,
+    #hv2 .hv-card-media img,
+    #hv2 .hv-rail-media img,
+    #hv2 .hv-split-media img { transition: none; }
+}
+
+/* Keyboard focus must be visible on a black canvas. */
+#hv2 a:focus-visible {
+    outline: 2px solid #ff5a5f;
+    outline-offset: 3px;
+}
