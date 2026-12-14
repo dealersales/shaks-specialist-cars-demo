@@ -302,6 +302,15 @@
     border-color: var(--ph-brass, #d21a1a);
     color: #fff;
 }
+/* The dark theme paints every footer link rgba(255,255,255,.82) and its
+   stylesheet loads after this one, so the disc has to restate its own colours
+   at matching specificity — otherwise the glyph is white on white. */
+.ph-footer .social a,
+footer .social a { background: #fff; border-color: #fff; color: #111114; }
+.ph-footer .social a:hover,
+.ph-footer .social a:focus,
+footer .social a:hover,
+footer .social a:focus { background: var(--ph-brass, #d21a1a); border-color: var(--ph-brass, #d21a1a); color: #fff; }
 
 /* Search button: white on hover, black label. */
 #search-wrap .btn-secondary:hover,
