@@ -181,8 +181,8 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     z-index: 0;
 }
 
-/* One still behind the film: what a visitor sees while Vimeo loads, and what
-   stays if the embed is blocked. Fades out once the film is actually playing. */
+/* A still under the film: it is what a visitor sees while Vimeo loads, and
+   what stays if the embed is blocked. It fades once the film is playing. */
 #hv2 .hv-hero-poster {
     position: absolute;
     inset: 0;
@@ -194,9 +194,10 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 
 #hv2 .hv-hero-media.has-video .hv-hero-poster { opacity: 0; }
 
-/* The dealer's showroom film. Vimeo's background player fills the frame in
-   cover mode, so the iframe is simply the hero at 100%. It sits above the
-   still and below the scrim, and never takes a click. */
+/* The dealer's showroom film. The player is 16:9, so the iframe is sized to a
+   16:9 box that is always at least as big as the hero in both directions and
+   centred: the film covers edge to edge and can never sit pillarboxed over the
+   still. It sits above the still and below the scrim, and never takes a click. */
 #hv2 .hv-hero-video {
     position: absolute;
     inset: 0;
@@ -207,9 +208,13 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 
 #hv2 .hv-hero-video iframe {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 100%;
-    height: 100%;
+    height: 56.25vw;
+    min-width: 177.78vh;
+    min-height: 100%;
     border: 0;
 }
 
@@ -671,25 +676,36 @@ body.Home:has(#hv2) { background: #0a0a0b; }
 /* ── Red band ────────────────────────────────────────────────────────────── */
 
 #hv2 .hv-band {
+    position: relative;
     background: var(--hv-red);
     color: #fff;
     padding: var(--hv-sec) var(--hv-pad);
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    gap: clamp(2rem, 4vw, 4.5rem);
-    align-items: center;
-}
-
-#hv2 .hv-band-inner { max-width: 62rem; }
-
-#hv2 .hv-band-media {
-    aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: #7d0509;
+    isolation: isolate;
 }
 
-#hv2 .hv-band-media img { transition: transform 1s ease; }
-#hv2 .hv-band:hover .hv-band-media img { transform: scale(1.03); }
+/* The photograph fills the band; a red wash sits over it so the copy stays
+   white and the band still reads as the dealer's red. */
+#hv2 .hv-band-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#hv2 .hv-band-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+#hv2 .hv-band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(140, 6, 10, .95) 0%, rgba(160, 7, 12, .86) 46%, rgba(150, 6, 11, .52) 100%),
+        linear-gradient(180deg, rgba(90, 4, 7, .35) 0%, rgba(90, 4, 7, 0) 40%, rgba(90, 4, 7, .45) 100%);
+}
+
+#hv2 .hv-band-inner { position: relative; z-index: 2; max-width: 62rem; }
 
 #hv2 .hv-band .hv-kicker--light { color: rgba(255, 255, 255, .82); }
 
@@ -768,8 +784,7 @@ body.Home:has(#hv2) { background: #0a0a0b; }
     #hv2 .hv-split { grid-template-columns: 1fr; }
     #hv2 .hv-split-media { aspect-ratio: 16 / 10; max-height: none; }
     #hv2 .hv-visit { grid-template-columns: 1fr; }
-    #hv2 .hv-band { grid-template-columns: 1fr; }
-    #hv2 .hv-band-media { aspect-ratio: 16 / 10; }
+
     #hv2 .hv-visit-col--hours { border-left: 0; padding-left: 0; border-top: 1px solid var(--hv-hair); padding-top: 2rem; }
     #hv2 .hv-hero-foot { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
     #hv2 .hv-scroll { display: none; }

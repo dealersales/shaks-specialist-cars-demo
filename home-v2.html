@@ -39,7 +39,7 @@
     <link href="css/dealer.css?v=1797234175" rel="stylesheet">
     <!-- Dark skin: re-declares the palette. Remove this line to go back to light. -->
     <link href="css/theme-prestige-dark.css?v=1797170486" rel="stylesheet">
-            <link href="css/home-v2.css?v=1797245941" rel="stylesheet">
+            <link href="css/home-v2.css?v=1797247752" rel="stylesheet">
         <!-- Font Awesome (core + solid + brands only) -->
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" onload="this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" onload="this.rel='stylesheet'">
@@ -290,9 +290,8 @@
     </section>
 
     <script>
-    /* Fade the still out once the film is genuinely playing - Vimeo posts a
-       'play' event on the player's message channel. If the embed is blocked,
-       slow or quiet, nothing fires and the photograph simply stays. */
+    /* Fade the still out once the film is actually playing, so the two never
+       blend. If the embed is blocked or quiet nothing fires and the photo stays. */
     (function () {
         var f = document.querySelector('#hv2 .hv-hero-video iframe');
         var m = document.querySelector('#hv2 .hv-hero-media');
@@ -510,6 +509,9 @@
 
     <!-- ── Red band: the one place red fills the screen ─────────────────── -->
     <section class="hv-band">
+        <div class="hv-band-media" aria-hidden="true">
+            <img src="assets/img/hero/webp/hero-2-1920.webp" width="1920" height="1080" loading="lazy" alt="">
+        </div>
         <div class="hv-band-inner">
             <p class="hv-kicker hv-kicker--light">Selling or part exchanging?</p>
             <h2>We will give you<br>a straight answer.</h2>
@@ -517,10 +519,6 @@
                 <a class="hv-btn hv-btn--white" href="sell-your-car.html">Value my car</a>
                 <a class="hv-btn hv-btn--ghost" href="part-exchange.html">Part exchange</a>
             </div>
-        </div>
-        <div class="hv-band-media">
-            <img src="assets/img/hero/webp/hero-2-1280.webp" width="1280" height="720" loading="lazy"
-                 alt="A car in front of the Shaks Specialist Cars showroom in Huddersfield">
         </div>
     </section>
 
